@@ -79,6 +79,16 @@
    "apk": "apks/sent-mail-whatsapp-mxagpqcu.apk",
    "size": 4788576,
    "icon": "icons/sent-mail-whatsapp-mxagpqcu.png"
+  },
+  {
+   "id": "quites-boxx-mxah9wwj",
+   "name": "quites boxx",
+   "version": "1.0",
+   "desc": "Quiet Box: Your daily sanctuary for motivation.\nTurn down the noise and unlock daily inspiration to keep you driven and focused.",
+   "date": "2026-12-05",
+   "apk": "apks/quites-boxx-mxah9wwj.apk",
+   "size": 4302274,
+   "icon": "icons/quites-boxx-mxah9wwj.png"
   }
  ]
 }

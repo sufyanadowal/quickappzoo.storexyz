@@ -49,6 +49,16 @@
    "apk": "apks/whather2habits-mxafsro5.apk",
    "size": 249956,
    "icon": "icons/whather2habits-mxafsro5.png"
+  },
+  {
+   "id": "day-fix-mxag8fbw",
+   "name": "day fix",
+   "version": "1.0",
+   "desc": "DeyFix: Organize your goals effortlessly. Add targets to your personal basket and track your progress seamlessly to stay focused on what matters.\nMind Relax: Science-backed peace of mind. Utilize expert tips and calming tools designed to reduce stress and restore mental clarity daily.",
+   "date": "2026-12-05",
+   "apk": "apks/day-fix-mxag8fbw.apk",
+   "size": 4312497,
+   "icon": "icons/day-fix-mxag8fbw.png"
   }
  ]
 }

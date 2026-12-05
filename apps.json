@@ -19,6 +19,16 @@
    "apk": "apks/wheel-louncher-mxaakn7c.apk",
    "size": 3746719,
    "icon": "icons/wheel-louncher-mxaakn7c.png"
+  },
+  {
+   "id": "cash-book-zoo-mxafk8hw",
+   "name": "cash book zoo",
+   "version": "1",
+   "desc": "Cashbook Zoo: Your daily expenses, effortlessly managed.\nSkip the complexity. Secure, simple, and private tracking at your fingertips.\n#CashbookZoo #SimpleFinance #SecureTracking #NoLogs",
+   "date": "2026-12-05",
+   "apk": "apks/cash-book-zoo-mxafk8hw.apk",
+   "size": 237618,
+   "icon": "icons/cash-book-zoo-mxafk8hw.png"
   }
  ]
 }

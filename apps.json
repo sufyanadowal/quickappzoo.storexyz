@@ -9,6 +9,16 @@
    "apk": "apks/simple-keyboard-mxaaac9i.apk",
    "size": 3746719,
    "icon": "icons/simple-keyboard-mxaaac9i.png"
+  },
+  {
+   "id": "wheel-louncher-mxaakn7c",
+   "name": "wheel louncher",
+   "version": "1.0",
+   "desc": "no privasy log no permition needed 3 md just select from settings by defelut",
+   "date": "2026-12-05",
+   "apk": "apks/wheel-louncher-mxaakn7c.apk",
+   "size": 3746719,
+   "icon": "icons/wheel-louncher-mxaakn7c.png"
   }
  ]
 }

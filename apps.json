@@ -69,6 +69,16 @@
    "apk": "apks/quick-gemini-mxaggoxv.apk",
    "size": 4736164,
    "icon": "icons/quick-gemini-mxaggoxv.png"
+  },
+  {
+   "id": "sent-mail-whatsapp-mxagpqcu",
+   "name": "sent mail whatsapp",
+   "version": "1.0",
+   "desc": "Direct Send lets you streamline your communication by letting you pre-set message templates. Effortlessly send predefined chats to various customers simply by entering their email or phone number, saving you time and ensuring consistent messaging.",
+   "date": "2026-12-05",
+   "apk": "apks/sent-mail-whatsapp-mxagpqcu.apk",
+   "size": 4788576,
+   "icon": "icons/sent-mail-whatsapp-mxagpqcu.png"
   }
  ]
 }

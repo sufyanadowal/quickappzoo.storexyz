@@ -59,6 +59,16 @@
    "apk": "apks/day-fix-mxag8fbw.apk",
    "size": 4312497,
    "icon": "icons/day-fix-mxag8fbw.png"
+  },
+  {
+   "id": "quick-gemini-mxaggoxv",
+   "name": "quick gemini",
+   "version": "1.0",
+   "desc": "Quick Gemini: Instant AI assistance with complete privacy.\nSkip the sign-ups and email requirements. Fast,",
+   "date": "2026-12-05",
+   "apk": "apks/quick-gemini-mxaggoxv.apk",
+   "size": 4736164,
+   "icon": "icons/quick-gemini-mxaggoxv.png"
   }
  ]
 }

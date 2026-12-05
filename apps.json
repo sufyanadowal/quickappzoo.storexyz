@@ -39,6 +39,16 @@
    "apk": "apks/mind-relex-zoo-mxafoyzr.apk",
    "size": 265585,
    "icon": "icons/mind-relex-zoo-mxafoyzr.png"
+  },
+  {
+   "id": "whather2habits-mxafsro5",
+   "name": "whather2habits",
+   "version": "1.0",
+   "desc": "Weather 2 Habits goes beyond standard weather forecasting by actively shaping your daily routine. This intelligent app analyzes current weather conditions to provide personalized recommendations for your lifestyle, suggesting ideal times for outdoor exercise, optimal hydration levels, proper nutriti",
+   "date": "2026-12-05",
+   "apk": "apks/whather2habits-mxafsro5.apk",
+   "size": 249956,
+   "icon": "icons/whather2habits-mxafsro5.png"
   }
  ]
 }

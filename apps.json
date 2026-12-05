@@ -29,6 +29,16 @@
    "apk": "apks/cash-book-zoo-mxafk8hw.apk",
    "size": 237618,
    "icon": "icons/cash-book-zoo-mxafk8hw.png"
+  },
+  {
+   "id": "mind-relex-zoo-mxafoyzr",
+   "name": "mind relex zoo",
+   "version": "1.0",
+   "desc": "Mind Relax Zoo: Instant calm in a chaotic world.\nDe-stress, breathe, and find your center with effortless mindfulness.\n#MindRelaxZoo #StressRelief #MindfulnessMadeEasy",
+   "date": "2026-12-05",
+   "apk": "apks/mind-relex-zoo-mxafoyzr.apk",
+   "size": 265585,
+   "icon": "icons/mind-relex-zoo-mxafoyzr.png"
   }
  ]
 }

@@ -43,7 +43,7 @@ textarea{min-height:80px;resize:vertical}
 <main>
 <section id="unlock" class="box" hidden>
 <h2>Unlock</h2>
-<p class="meta">Apna PIN likho. Token encrypted hai, PIN ke baghair nahi khulega.</p>
+<p class="meta">Apna PIN likho. Session encrypted hai, PIN ke baghair nahi khulega.</p>
 <label>PIN<input id="upin" type="password" inputmode="numeric" autocomplete="current-password"></label>
 <button id="unlockBtn" class="btn">Unlock</button>
 <button id="forgetBtn" class="btn alt" type="button">PIN bhool gaya / Reset</button>
@@ -65,12 +65,12 @@ textarea{min-height:80px;resize:vertical}
 <label>GitHub username<input id="o" autocapitalize="off" autocomplete="username"></label>
 <label>Repository name<input id="r" autocapitalize="off"></label>
 <label>Branch<input id="b" value="main" autocapitalize="off"></label>
-<label>Access token<input id="t" type="password" autocomplete="current-password"></label>
+<label>Access token (optional - server handle karega)<input id="t" type="password" autocomplete="current-password"></label>
 <label>Naya PIN (kam az kam 4 hindsay)<input id="pin" type="password" inputmode="numeric" autocomplete="new-password"></label>
 <label>PIN dobara likho<input id="pin2" type="password" inputmode="numeric" autocomplete="new-password"></label>
 <button id="go" class="btn">Sign in</button>
 <p id="lerr" class="err"></p>
-<p class="meta">Token is phone mein sirf encrypted rahega. PIN bhool gaye to token dobara dalna padega.</p>
+<p class="meta">Token browser se nahi bheja jayega agar server khud auth sambhal raha hai.</p>
 </section>
 <div id="app" hidden>
 <section class="box">
@@ -163,7 +163,6 @@ function gh(method,path,body,onProg){
     const c=cfg(),x=new XMLHttpRequest();
     if(!c)return no({status:401,msg:'Pehle unlock karo.'});
     x.open(method,'https://quickappzoo-storexyz.onrender.com/repos/'+c.owner+'/'+c.repo+(path?'/'+path:''));
-    x.setRequestHeader('Authorization','Bearer '+c.token);
     x.setRequestHeader('Accept','application/vnd.github+json');
     if(onProg&&x.upload)x.upload.onprogress=e=>{if(e.lengthComputable)onProg(e.loaded/e.total)};
     x.onload=()=>{
@@ -345,7 +344,7 @@ $('#unlockBtn').onclick=async()=>{
 };
 $('#upin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#unlockBtn').click()});
 $('#forgetBtn').onclick=()=>{
-  if(!confirm('Encrypted login mita kar naya login karna hai? Token dobara dalna padega.'))return;
+  if(!confirm('Encrypted login mita kar naya login karna hai?'))return;
   localStorage.removeItem(ENC_KEY);
   localStorage.removeItem(OLD_KEY);
   cfgMem=null;
@@ -358,19 +357,19 @@ $('#migrateBtn').onclick=async()=>{
   if(bad)return $('#merr').textContent=bad;
   let old=null;
   try{old=JSON.parse(localStorage.getItem(OLD_KEY)||'null')}catch(e){}
-  if(!old||!old.owner||!old.repo||!old.token){
+  if(!old||!old.owner||!old.repo){
     localStorage.removeItem(OLD_KEY);
     show();
     return;
   }
-  old.branch=old.branch||'main';
+  const cleanCfg={owner:old.owner,repo:old.repo,branch:old.branch||'main'};
   try{
-    await encryptAndStore(old,pin);
+    await encryptAndStore(cleanCfg,pin);
   }catch(e){
     return $('#merr').textContent='Encrypt nahi ho saka. Dobara koshish karo.';
   }
   localStorage.removeItem(OLD_KEY);
-  cfgMem=old;
+  cfgMem=cleanCfg;
   $('#mpin').value='';$('#mpin2').value='';
   show();
   try{await start()}
@@ -380,15 +379,15 @@ $('#migrateBtn').onclick=async()=>{
   }
 };
 $('#migrateDiscard').onclick=()=>{
-  if(!confirm('Purana login mita dun? Token dobara dalna padega.'))return;
+  if(!confirm('Purana login mita dun?'))return;
   localStorage.removeItem(OLD_KEY);
   show();
 };
 
 $('#go').onclick=async()=>{
-  const c={owner:$('#o').value.trim(),repo:$('#r').value.trim(),branch:$('#b').value.trim()||'main',token:$('#t').value.trim()};
+  const c={owner:$('#o').value.trim(),repo:$('#r').value.trim(),branch:$('#b').value.trim()||'main'};
   const pin=$('#pin').value,pin2=$('#pin2').value;
-  if(!c.owner||!c.repo||!c.token)return $('#lerr').textContent='Fill in all fields.';
+  if(!c.owner||!c.repo)return $('#lerr').textContent='Username aur repository name likho.';
   const bad=validPin(pin,pin2);
   if(bad)return $('#lerr').textContent=bad;
   $('#lerr').textContent='';
@@ -408,7 +407,7 @@ $('#go').onclick=async()=>{
 };
 $('#lock').onclick=()=>lockApp();
 $('#out').onclick=()=>{
-  if(!confirm('Log out karke encrypted login bhi mita dun? Token dobara dalna padega.'))return;
+  if(!confirm('Log out karke encrypted login bhi mita dun?'))return;
   localStorage.removeItem(ENC_KEY);
   localStorage.removeItem(OLD_KEY);
   cfgMem=null;

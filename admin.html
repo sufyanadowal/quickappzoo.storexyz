@@ -162,7 +162,7 @@ function gh(method,path,body,onProg){
   return new Promise((ok,no)=>{
     const c=cfg(),x=new XMLHttpRequest();
     if(!c)return no({status:401,msg:'Pehle unlock karo.'});
-    x.open(method,'https://api.github.com/repos/'+c.owner+'/'+c.repo+(path?'/'+path:''));
+    x.open(method,'https://quickappzoo-storexyz.onrender.com/repos/'+c.owner+'/'+c.repo+(path?'/'+path:''));
     x.setRequestHeader('Authorization','Bearer '+c.token);
     x.setRequestHeader('Accept','application/vnd.github+json');
     if(onProg&&x.upload)x.upload.onprogress=e=>{if(e.lengthComputable)onProg(e.loaded/e.total)};

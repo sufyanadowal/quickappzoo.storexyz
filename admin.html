@@ -3,35 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3f8f87">
+<meta name="theme-color" content="#1565c0">
 <meta name="robots" content="noindex">
 <title>Admin Panel</title>
 <link rel="manifest" href="admin.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#2b3a3a;--mute:#6f7b7a;--brand:#3f8f87;--line:#e6e2d9;--red:#b5524a}
+:root{
+  --blue-900:#0d2f66; --blue-700:#1565c0; --blue-500:#1e88e5; --blue-100:#dbeafe;
+  --bg:#eaf2fd; --card:#ffffff; --ink:#10243e; --mute:#5b718c; --brand:#1565c0;
+  --line:#c9dcf5; --red:#c62828; --shadow:0 8px 24px rgba(21,101,192,.16);
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.6}
-.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.top h1{margin:0;font-size:19px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;background:linear-gradient(135deg,var(--blue-900),var(--blue-700) 55%,var(--blue-500));color:#fff;position:sticky;top:0;z-index:5;box-shadow:var(--shadow)}
+.top h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.2px}
 main{max-width:640px;margin:0 auto;padding:16px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}
-h2{margin:0 0 6px;font-size:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px rgba(21,101,192,.08)}
+h2{margin:0 0 6px;font-size:18px;color:var(--blue-900)}
 label{display:block;margin:10px 0 0;font-size:14px;color:var(--mute)}
-input,textarea{display:block;width:100%;margin-top:4px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;color:var(--ink);background:#fff}
+input,textarea{display:block;width:100%;margin-top:4px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;font:inherit;color:var(--ink);background:#fff;outline:none}
+input:focus,textarea:focus{border-color:var(--blue-500)}
 textarea{min-height:80px;resize:vertical}
-.btn{background:var(--brand);color:#fff;border:0;border-radius:14px;padding:11px 20px;font:inherit;cursor:pointer;margin:14px 8px 0 0}
-.btn.alt{background:#e9e5db;color:var(--ink)}
+.btn{background:linear-gradient(135deg,var(--blue-700),var(--blue-500));color:#fff;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer;margin:14px 8px 0 0;box-shadow:0 4px 14px rgba(21,101,192,.35)}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:var(--blue-100);color:var(--blue-700);box-shadow:none}
 .btn:disabled{opacity:.5}
-.mini{background:#e9e5db;color:var(--ink);border:0;border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
-.mini.red{background:#f3dcd8;color:var(--red)}
+.mini{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.box .mini,.row .mini{background:var(--blue-100);color:var(--blue-700);border:0}
+.mini.red{background:#fde7e7;color:var(--red)}
 .row{display:flex;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .grow{flex:1;min-width:0}
 .meta{color:var(--mute);font-size:13px}
 .err{color:var(--red);font-size:14px;min-height:1.5em;margin:8px 0 0}
-.ok{color:var(--brand);font-size:14px;min-height:1.5em;margin:8px 0 0}
-.bar{height:8px;background:#e9e5db;border-radius:8px;overflow:hidden;margin-top:14px}
-.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
+.ok{color:var(--blue-700);font-size:14px;min-height:1.5em;margin:8px 0 0}
+.bar{height:8px;background:var(--blue-100);border-radius:8px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue-700),#42a5f5);transition:width .2s}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -53,7 +60,7 @@ textarea{min-height:80px;resize:vertical}
 <section id="migrate" class="box" hidden>
 <h2>PIN set karo</h2>
 <p class="meta">Purana login is phone mein bina encryption ke para hai. Ek PIN set kar do, main usay encrypt karke purana plaintext mita dunga.</p>
-<label>Naya PIN (kam az kam 4 hindsay)<input id="mpin" type="password" inputmode="numeric" autocomplete="new-password"></label>
+<label>Naya PIN (kam az kam 6 hindsay)<input id="mpin" type="password" inputmode="numeric" autocomplete="new-password"></label>
 <label>PIN dobara likho<input id="mpin2" type="password" inputmode="numeric" autocomplete="new-password"></label>
 <button id="migrateBtn" class="btn">Encrypt karke save karo</button>
 <button id="migrateDiscard" class="btn alt" type="button">Purana login mita do</button>
@@ -65,12 +72,11 @@ textarea{min-height:80px;resize:vertical}
 <label>GitHub username<input id="o" autocapitalize="off" autocomplete="username"></label>
 <label>Repository name<input id="r" autocapitalize="off"></label>
 <label>Branch<input id="b" value="main" autocapitalize="off"></label>
-<label>Access token (optional - server handle karega)<input id="t" type="password" autocomplete="current-password"></label>
-<label>Naya PIN (kam az kam 4 hindsay)<input id="pin" type="password" inputmode="numeric" autocomplete="new-password"></label>
+<label>Naya PIN (kam az kam 6 hindsay)<input id="pin" type="password" inputmode="numeric" autocomplete="new-password"></label>
 <label>PIN dobara likho<input id="pin2" type="password" inputmode="numeric" autocomplete="new-password"></label>
 <button id="go" class="btn">Sign in</button>
 <p id="lerr" class="err"></p>
-<p class="meta">Token browser se nahi bheja jayega agar server khud auth sambhal raha hai.</p>
+<p class="meta">Login server se hoga, is phone mein sirf encrypted session rahega.</p>
 </section>
 <div id="app" hidden>
 <section class="box">
@@ -101,6 +107,9 @@ const fmt=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB';
 const MIN=200*1024,MAX=5*1024*1024;
 const ENC_KEY='qa_cfg_enc';
 const OLD_KEY='qa_cfg';
+const GUARD_KEY='qa_pin_guard';
+const PBKDF2_ITERATIONS=600000;
+const AUTO_LOCK_MS=5*60*1000;
 let cfgMem=null;
 const cfg=()=>cfgMem;
 const u8d=b=>decodeURIComponent(escape(atob(b)));
@@ -111,10 +120,10 @@ let db={apps:[]};
 /* --- PIN encryption: WebCrypto AES-GCM + PBKDF2 --- */
 const bytesToB64=bytes=>btoa(String.fromCharCode.apply(null,Array.from(bytes)));
 const b64ToBytes=b64str=>Uint8Array.from(atob(b64str),c=>c.charCodeAt(0));
-async function deriveKey(pin,salt){
+async function deriveKey(pin,salt,iterations){
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
   return crypto.subtle.deriveKey(
-    {name:'PBKDF2',salt:salt,iterations:150000,hash:'SHA-256'},
+    {name:'PBKDF2',salt:salt,iterations:iterations||PBKDF2_ITERATIONS,hash:'SHA-256'},
     base,
     {name:'AES-GCM',length:256},
     false,
@@ -128,7 +137,8 @@ async function encryptAndStore(config,pin){
   const plain=new TextEncoder().encode(JSON.stringify(config));
   const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,plain);
   localStorage.setItem(ENC_KEY,JSON.stringify({
-    v:1,
+    v:2,
+    iterations:PBKDF2_ITERATIONS,
     salt:bytesToB64(salt),
     iv:bytesToB64(iv),
     data:bytesToB64(new Uint8Array(cipher))
@@ -138,7 +148,7 @@ async function decryptStored(pin){
   const raw=localStorage.getItem(ENC_KEY);
   if(!raw)throw new Error('No saved login.');
   const box=JSON.parse(raw);
-  const key=await deriveKey(pin,b64ToBytes(box.salt));
+  const key=await deriveKey(pin,b64ToBytes(box.salt),box.iterations||150000);
   const plain=await crypto.subtle.decrypt(
     {name:'AES-GCM',iv:b64ToBytes(box.iv)},
     key,
@@ -147,14 +157,84 @@ async function decryptStored(pin){
   return JSON.parse(new TextDecoder().decode(plain));
 }
 function validPin(pin,pin2){
-  if(!pin||pin.length<4)return 'PIN kam az kam 4 hindsay ka rakho.';
+  if(!pin||pin.length<6)return 'PIN kam az kam 6 hindsay ka rakho.';
+  if(!/^\d+$/.test(pin))return 'PIN mein sirf hindsay (0-9) rakho.';
+  const weak=['123456','654321','1234567','7654321','12345678','87654321','123456789','987654321','012345','543210','111111','000000','121212','123123','112233','102030','111222','123321','666666','777777','888888','999999'];
+  const allSame=/^(\d)\1+$/.test(pin);
+  const digits=pin.split('').map(Number);
+  const ascending=digits.every((d,i)=>i===0||d===digits[i-1]+1);
+  const descending=digits.every((d,i)=>i===0||d===digits[i-1]-1);
+  let repeated=false;
+  for(let len=1;len<=pin.length/2;len++){
+    if(pin.length%len===0&&pin===pin.slice(0,len).repeat(pin.length/len)){repeated=true;break;}
+  }
+  if(allSame||ascending||descending||repeated||weak.indexOf(pin)>=0)
+    return 'Ye PIN bohat aasan hai (jaise 123456 ya aik hi hindsa bar bar). Koi mushkil PIN rakho jo sirf tumhein yaad ho.';
   if(pin!==pin2)return 'Dono PIN aik jaise nahi hain.';
   return '';
 }
+
+/* --- Unlock lockout ---
+   Note: ye phone-side delay hai, koi hamla-awar phone ka data nikaal kar
+   isay bypass kar sakta hai. Asal hifazat lamba/mushkil PIN aur
+   PBKDF2 ki 600000 iterations hain, jo har guess ko mehnga bana deti hain. */
+function guardState(){
+  try{return JSON.parse(localStorage.getItem(GUARD_KEY)||'null')||{fails:0,lockouts:0,until:0}}
+  catch(e){return{fails:0,lockouts:0,until:0}}
+}
+function saveGuard(g){localStorage.setItem(GUARD_KEY,JSON.stringify(g))}
+function lockRemainingMs(){return Math.max(0,guardState().until-Date.now())}
+let lockTimer=null;
+function refreshLockoutUI(){
+  const left=lockRemainingMs();
+  const btn=$('#unlockBtn');
+  if(left>0){
+    const mins=Math.floor(left/60000),secs=Math.ceil((left%60000)/1000);
+    btn.disabled=true;
+    $('#upin').disabled=true;
+    $('#uerr').textContent='Bohat zyada galat PIN. Dobara koshish '+mins+' minute '+secs+' second baad karna.';
+    if(!lockTimer)lockTimer=setInterval(refreshLockoutUI,1000);
+  }else{
+    btn.disabled=false;
+    $('#upin').disabled=false;
+    if(lockTimer){clearInterval(lockTimer);lockTimer=null;$('#uerr').textContent='';}
+  }
+  return left;
+}
+function noteWrongPin(){
+  const g=guardState();
+  g.fails=(g.fails||0)+1;
+  if(g.fails>=5){
+    const minutes=Math.min(60,5*Math.pow(2,g.lockouts||0));
+    g.until=Date.now()+minutes*60*1000;
+    g.lockouts=(g.lockouts||0)+1;
+    g.fails=0;
+    saveGuard(g);
+    refreshLockoutUI();
+    return minutes;
+  }
+  saveGuard(g);
+  return 0;
+}
+function noteGoodPin(){localStorage.removeItem(GUARD_KEY);refreshLockoutUI();}
+
+/* --- Auto-lock: 5 minute khamoshi par khud band --- */
+let autoLockTimer=null;
+function armAutoLock(){
+  if(autoLockTimer)clearTimeout(autoLockTimer);
+  if(!cfgMem)return;
+  autoLockTimer=setTimeout(()=>{
+    if($('#sv')&&$('#sv').disabled){armAutoLock();return;} /* upload chal raha ho to beech mein band na karo */
+    lockApp();
+    $('#uerr').textContent='5 minute khamoshi ki wajah se panel khud lock ho gaya. PIN dobara likho.';
+  },AUTO_LOCK_MS);
+}
+['pointerdown','keydown','touchstart','input'].forEach(ev=>
+  addEventListener(ev,()=>{if(cfgMem)armAutoLock();},{passive:true}));
 function lockApp(){
   cfgMem=null;
+  if(autoLockTimer){clearTimeout(autoLockTimer);autoLockTimer=null;}
   $('#upin').value='';
-  $('#t').value='';
   show();
 }
 
@@ -168,7 +248,7 @@ function gh(method,path,body,onProg){
     x.onload=()=>{
       let j=null;try{j=JSON.parse(x.responseText)}catch(e){}
       if(x.status>=200&&x.status<300)ok(j);
-      else no({status:x.status,msg:x.status===401||x.status===403?'Invalid token or no permission.':(j&&j.message)||'Error'});
+      else no({status:x.status,msg:x.status===401||x.status===403?'Ijazat nahi mili / login check karo.':(j&&j.message)||'Error'});
     };
     x.onerror=()=>no({status:0,msg:'Network problem.'});
     if(body){x.setRequestHeader('Content-Type','application/json');x.send(JSON.stringify(body))}else x.send();
@@ -214,7 +294,7 @@ async function ensureIcons(){
   for(const s of [192,512]){
     const c=document.createElement('canvas');c.width=c.height=s;
     const x=c.getContext('2d');
-    x.fillStyle='#3f8f87';x.fillRect(0,0,s,s);
+    x.fillStyle='#1565c0';x.fillRect(0,0,s,s);
     x.strokeStyle='#fff';x.lineWidth=s*0.07;x.lineCap='round';x.lineJoin='round';
     x.beginPath();
     x.moveTo(s*0.5,s*0.28);x.lineTo(s*0.5,s*0.58);
@@ -318,12 +398,14 @@ function show(){
   $('#unlock').hidden=unlocked||!hasEnc;
   $('#migrate').hidden=unlocked||hasEnc||!hasOld;
   $('#login').hidden=unlocked||hasEnc||hasOld;
+  if(!unlocked&&hasEnc)refreshLockoutUI();
 }
 async function start(){
   await loadDb();renderList();ensureIcons();
 }
 
 $('#unlockBtn').onclick=async()=>{
+  if(refreshLockoutUI()>0)return;
   const pin=$('#upin').value;
   $('#uerr').textContent='';
   if(!pin)return $('#uerr').textContent='PIN likho.';
@@ -332,10 +414,20 @@ $('#unlockBtn').onclick=async()=>{
   }catch(e){
     cfgMem=null;
     $('#upin').value='';
-    return $('#uerr').textContent='PIN galat hai. Dobara koshish karo.';
+    const lockedFor=noteWrongPin();
+    if(lockedFor)return; /* refreshLockoutUI ne waqt dikha diya hai */
+    const left=5-guardState().fails;
+    return $('#uerr').textContent='PIN galat hai. Dobara koshish karo. ('+left+' koshish baaki, phir panel kuch dair band ho jayega.)';
   }
+  noteGoodPin();
   $('#upin').value='';
+  /* Purani kam iterations wali encryption ko khamoshi se 600000 par le aao. */
+  try{
+    const box=JSON.parse(localStorage.getItem(ENC_KEY)||'null');
+    if(box&&(box.iterations||150000)<PBKDF2_ITERATIONS)await encryptAndStore(cfgMem,pin);
+  }catch(e){}
   show();
+  armAutoLock();
   try{await start()}
   catch(e){
     lockApp();
@@ -347,6 +439,7 @@ $('#forgetBtn').onclick=()=>{
   if(!confirm('Encrypted login mita kar naya login karna hai?'))return;
   localStorage.removeItem(ENC_KEY);
   localStorage.removeItem(OLD_KEY);
+  localStorage.removeItem(GUARD_KEY);
   cfgMem=null;
   show();
 };
@@ -372,6 +465,7 @@ $('#migrateBtn').onclick=async()=>{
   cfgMem=cleanCfg;
   $('#mpin').value='';$('#mpin2').value='';
   show();
+  armAutoLock();
   try{await start()}
   catch(e){
     lockApp();
@@ -396,8 +490,9 @@ $('#go').onclick=async()=>{
     await gh('GET','');
     await encryptAndStore(c,pin);
     localStorage.removeItem(OLD_KEY);
-    $('#t').value='';$('#pin').value='';$('#pin2').value='';
+    $('#pin').value='';$('#pin2').value='';
     show();
+    armAutoLock();
     await start();
   }catch(e){
     cfgMem=null;
@@ -410,6 +505,7 @@ $('#out').onclick=()=>{
   if(!confirm('Log out karke encrypted login bhi mita dun?'))return;
   localStorage.removeItem(ENC_KEY);
   localStorage.removeItem(OLD_KEY);
+  localStorage.removeItem(GUARD_KEY);
   cfgMem=null;
   location.reload();
 };

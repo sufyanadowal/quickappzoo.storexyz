@@ -38,18 +38,39 @@ textarea{min-height:80px;resize:vertical}
 <body>
 <div class="top">
 <h1>Admin Panel</h1>
-<div><button id="inst" class="mini" hidden>Install</button> <button id="out" class="mini" hidden>Log out</button></div>
+<div><button id="inst" class="mini" hidden>Install</button> <button id="lock" class="mini" hidden>Lock</button> <button id="out" class="mini" hidden>Log out</button></div>
 </div>
 <main>
+<section id="unlock" class="box" hidden>
+<h2>Unlock</h2>
+<p class="meta">Apna PIN likho. Token encrypted hai, PIN ke baghair nahi khulega.</p>
+<label>PIN<input id="upin" type="password" inputmode="numeric" autocomplete="current-password"></label>
+<button id="unlockBtn" class="btn">Unlock</button>
+<button id="forgetBtn" class="btn alt" type="button">PIN bhool gaya / Reset</button>
+<p id="uerr" class="err"></p>
+</section>
+
+<section id="migrate" class="box" hidden>
+<h2>PIN set karo</h2>
+<p class="meta">Purana login is phone mein bina encryption ke para hai. Ek PIN set kar do, main usay encrypt karke purana plaintext mita dunga.</p>
+<label>Naya PIN (kam az kam 4 hindsay)<input id="mpin" type="password" inputmode="numeric" autocomplete="new-password"></label>
+<label>PIN dobara likho<input id="mpin2" type="password" inputmode="numeric" autocomplete="new-password"></label>
+<button id="migrateBtn" class="btn">Encrypt karke save karo</button>
+<button id="migrateDiscard" class="btn alt" type="button">Purana login mita do</button>
+<p id="merr" class="err"></p>
+</section>
+
 <section id="login" class="box" hidden>
 <h2>Log in</h2>
 <label>GitHub username<input id="o" autocapitalize="off" autocomplete="username"></label>
 <label>Repository name<input id="r" autocapitalize="off"></label>
 <label>Branch<input id="b" value="main" autocapitalize="off"></label>
 <label>Access token<input id="t" type="password" autocomplete="current-password"></label>
+<label>Naya PIN (kam az kam 4 hindsay)<input id="pin" type="password" inputmode="numeric" autocomplete="new-password"></label>
+<label>PIN dobara likho<input id="pin2" type="password" inputmode="numeric" autocomplete="new-password"></label>
 <button id="go" class="btn">Sign in</button>
 <p id="lerr" class="err"></p>
-<p class="meta">The token stays on this phone only.</p>
+<p class="meta">Token is phone mein sirf encrypted rahega. PIN bhool gaye to token dobara dalna padega.</p>
 </section>
 <div id="app" hidden>
 <section class="box">
@@ -78,15 +99,69 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB';
 const MIN=200*1024,MAX=5*1024*1024;
-const cfg=()=>{try{return JSON.parse(localStorage.getItem('qa_cfg')||'null')}catch(e){return null}};
+const ENC_KEY='qa_cfg_enc';
+const OLD_KEY='qa_cfg';
+let cfgMem=null;
+const cfg=()=>cfgMem;
 const u8d=b=>decodeURIComponent(escape(atob(b)));
 const u8e=s=>btoa(unescape(encodeURIComponent(s)));
 const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
 let db={apps:[]};
 
+/* --- PIN encryption: WebCrypto AES-GCM + PBKDF2 --- */
+const bytesToB64=bytes=>btoa(String.fromCharCode.apply(null,Array.from(bytes)));
+const b64ToBytes=b64str=>Uint8Array.from(atob(b64str),c=>c.charCodeAt(0));
+async function deriveKey(pin,salt){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey(
+    {name:'PBKDF2',salt:salt,iterations:150000,hash:'SHA-256'},
+    base,
+    {name:'AES-GCM',length:256},
+    false,
+    ['encrypt','decrypt']
+  );
+}
+async function encryptAndStore(config,pin){
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await deriveKey(pin,salt);
+  const plain=new TextEncoder().encode(JSON.stringify(config));
+  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,plain);
+  localStorage.setItem(ENC_KEY,JSON.stringify({
+    v:1,
+    salt:bytesToB64(salt),
+    iv:bytesToB64(iv),
+    data:bytesToB64(new Uint8Array(cipher))
+  }));
+}
+async function decryptStored(pin){
+  const raw=localStorage.getItem(ENC_KEY);
+  if(!raw)throw new Error('No saved login.');
+  const box=JSON.parse(raw);
+  const key=await deriveKey(pin,b64ToBytes(box.salt));
+  const plain=await crypto.subtle.decrypt(
+    {name:'AES-GCM',iv:b64ToBytes(box.iv)},
+    key,
+    b64ToBytes(box.data)
+  );
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+function validPin(pin,pin2){
+  if(!pin||pin.length<4)return 'PIN kam az kam 4 hindsay ka rakho.';
+  if(pin!==pin2)return 'Dono PIN aik jaise nahi hain.';
+  return '';
+}
+function lockApp(){
+  cfgMem=null;
+  $('#upin').value='';
+  $('#t').value='';
+  show();
+}
+
 function gh(method,path,body,onProg){
   return new Promise((ok,no)=>{
     const c=cfg(),x=new XMLHttpRequest();
+    if(!c)return no({status:401,msg:'Pehle unlock karo.'});
     x.open(method,'https://api.github.com/repos/'+c.owner+'/'+c.repo+(path?'/'+path:''));
     x.setRequestHeader('Authorization','Bearer '+c.token);
     x.setRequestHeader('Accept','application/vnd.github+json');
@@ -235,24 +310,110 @@ $('#f').onsubmit=async e=>{
 };
 
 function show(){
-  const l=!cfg();
-  $('#login').hidden=!l;$('#app').hidden=l;$('#out').hidden=l;
+  const hasEnc=!!localStorage.getItem(ENC_KEY);
+  const hasOld=!!localStorage.getItem(OLD_KEY);
+  const unlocked=!!cfgMem;
+  $('#app').hidden=!unlocked;
+  $('#lock').hidden=!unlocked;
+  $('#out').hidden=!unlocked&&!hasEnc;
+  $('#unlock').hidden=unlocked||!hasEnc;
+  $('#migrate').hidden=unlocked||hasEnc||!hasOld;
+  $('#login').hidden=unlocked||hasEnc||hasOld;
 }
 async function start(){
   await loadDb();renderList();ensureIcons();
 }
-$('#go').onclick=async()=>{
-  const c={owner:$('#o').value.trim(),repo:$('#r').value.trim(),branch:$('#b').value.trim()||'main',token:$('#t').value.trim()};
-  if(!c.owner||!c.repo||!c.token)return $('#lerr').textContent='Fill in all fields.';
-  localStorage.setItem('qa_cfg',JSON.stringify(c));
-  $('#lerr').textContent='';
-  try{await gh('GET','');show();await start()}
+
+$('#unlockBtn').onclick=async()=>{
+  const pin=$('#upin').value;
+  $('#uerr').textContent='';
+  if(!pin)return $('#uerr').textContent='PIN likho.';
+  try{
+    cfgMem=await decryptStored(pin);
+  }catch(e){
+    cfgMem=null;
+    $('#upin').value='';
+    return $('#uerr').textContent='PIN galat hai. Dobara koshish karo.';
+  }
+  $('#upin').value='';
+  show();
+  try{await start()}
   catch(e){
-    localStorage.removeItem('qa_cfg');show();
-    $('#lerr').textContent=e.status===404?'Repository or branch not found.':e.msg;
+    lockApp();
+    $('#uerr').textContent='Login kaam nahi kar raha: '+(e.msg||'dobara login karo.');
   }
 };
-$('#out').onclick=()=>{localStorage.removeItem('qa_cfg');location.reload()};
+$('#upin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#unlockBtn').click()});
+$('#forgetBtn').onclick=()=>{
+  if(!confirm('Encrypted login mita kar naya login karna hai? Token dobara dalna padega.'))return;
+  localStorage.removeItem(ENC_KEY);
+  localStorage.removeItem(OLD_KEY);
+  cfgMem=null;
+  show();
+};
+
+$('#migrateBtn').onclick=async()=>{
+  const pin=$('#mpin').value,pin2=$('#mpin2').value;
+  const bad=validPin(pin,pin2);
+  if(bad)return $('#merr').textContent=bad;
+  let old=null;
+  try{old=JSON.parse(localStorage.getItem(OLD_KEY)||'null')}catch(e){}
+  if(!old||!old.owner||!old.repo||!old.token){
+    localStorage.removeItem(OLD_KEY);
+    show();
+    return;
+  }
+  old.branch=old.branch||'main';
+  try{
+    await encryptAndStore(old,pin);
+  }catch(e){
+    return $('#merr').textContent='Encrypt nahi ho saka. Dobara koshish karo.';
+  }
+  localStorage.removeItem(OLD_KEY);
+  cfgMem=old;
+  $('#mpin').value='';$('#mpin2').value='';
+  show();
+  try{await start()}
+  catch(e){
+    lockApp();
+    $('#uerr').textContent='Login kaam nahi kar raha: '+(e.msg||'dobara login karo.');
+  }
+};
+$('#migrateDiscard').onclick=()=>{
+  if(!confirm('Purana login mita dun? Token dobara dalna padega.'))return;
+  localStorage.removeItem(OLD_KEY);
+  show();
+};
+
+$('#go').onclick=async()=>{
+  const c={owner:$('#o').value.trim(),repo:$('#r').value.trim(),branch:$('#b').value.trim()||'main',token:$('#t').value.trim()};
+  const pin=$('#pin').value,pin2=$('#pin2').value;
+  if(!c.owner||!c.repo||!c.token)return $('#lerr').textContent='Fill in all fields.';
+  const bad=validPin(pin,pin2);
+  if(bad)return $('#lerr').textContent=bad;
+  $('#lerr').textContent='';
+  cfgMem=c;
+  try{
+    await gh('GET','');
+    await encryptAndStore(c,pin);
+    localStorage.removeItem(OLD_KEY);
+    $('#t').value='';$('#pin').value='';$('#pin2').value='';
+    show();
+    await start();
+  }catch(e){
+    cfgMem=null;
+    show();
+    $('#lerr').textContent=e.status===404?'Repository or branch not found.':(e.msg||'Login nahi ho saka.');
+  }
+};
+$('#lock').onclick=()=>lockApp();
+$('#out').onclick=()=>{
+  if(!confirm('Log out karke encrypted login bhi mita dun? Token dobara dalna padega.'))return;
+  localStorage.removeItem(ENC_KEY);
+  localStorage.removeItem(OLD_KEY);
+  cfgMem=null;
+  location.reload();
+};
 
 let dp;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inst').hidden=false});
@@ -260,8 +421,9 @@ $('#inst').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('#
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('#ios').hidden=false;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 
+/* Agar encrypted login pehle se hai to purana plaintext foran mita do. */
+if(localStorage.getItem(ENC_KEY))localStorage.removeItem(OLD_KEY);
 show();
-if(cfg())start().catch(e=>{localStorage.removeItem('qa_cfg');show();$('#lerr').textContent='Please log in again: '+e.msg});
 </script>
 </body>
 </html>

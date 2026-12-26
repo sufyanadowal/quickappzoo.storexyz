@@ -1,3 +1,7 @@
 {
- "apps": []
+ "apps": [],
+ "settings": {
+  "slider": true,
+  "sliderSeconds": 4
+ }
 }

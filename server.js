@@ -2,7 +2,7 @@ const express = require('express');
 const fetch = require('node-fetch');
 const app = express();
 
-app.use(express.json({ limit: '15mb' }));
+app.use(express.json({ limit: '45mb' }));
 
 app.use((req, res, next) => {
   const allowed = ['https://quickappzoo.store', 'https://www.quickappzoo.store'];
@@ -32,9 +32,7 @@ app.all('/repos/*', async (req, res) => {
         'User-Agent': 'Admin-Server',
         'Content-Type': 'application/json'
       },
-      body: req.body && Object.keys(req.body).length
-        ? JSON.stringify(req.body)
-        : undefined
+      body: req.body && Object.keys(req.body).length ? JSON.stringify(req.body) : undefined
     });
     const text = await response.text();
     let data;

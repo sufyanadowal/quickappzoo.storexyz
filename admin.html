@@ -22,8 +22,8 @@ main{max-width:640px;margin:0 auto;padding:16px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px rgba(21,101,192,.08)}
 h2{margin:0 0 6px;font-size:18px;color:var(--blue-900)}
 label{display:block;margin:10px 0 0;font-size:14px;color:var(--mute)}
-input,textarea{display:block;width:100%;margin-top:4px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;font:inherit;color:var(--ink);background:#fff;outline:none}
-input:focus,textarea:focus{border-color:var(--blue-500)}
+input,textarea,select{display:block;width:100%;margin-top:4px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;font:inherit;color:var(--ink);background:#fff;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--blue-500)}
 textarea{min-height:80px;resize:vertical}
 .btn{background:linear-gradient(135deg,var(--blue-700),var(--blue-500));color:#fff;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer;margin:14px 8px 0 0;box-shadow:0 4px 14px rgba(21,101,192,.35)}
 .btn:active{transform:scale(.97)}
@@ -40,6 +40,10 @@ textarea{min-height:80px;resize:vertical}
 .bar{height:8px;background:var(--blue-100);border-radius:8px;overflow:hidden;margin-top:14px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue-700),#42a5f5);transition:width .2s}
 [hidden]{display:none!important}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumb{width:64px;height:112px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.check{display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--ink);font-size:15px}
+.check input{width:auto;margin:0}
 </style>
 </head>
 <body>
@@ -86,12 +90,22 @@ textarea{min-height:80px;resize:vertical}
 <label>App name<input id="name" maxlength="60"></label>
 <label>Version<input id="ver" placeholder="1.0" maxlength="20"></label>
 <label>Description<textarea id="desc" maxlength="300"></textarea></label>
-<label>APK file (200 KB to 5 MB)<input id="apk" type="file" accept=".apk,application/vnd.android.package-archive"></label>
-<label>Icon image (optional)<input id="ic" type="file" accept="image/*"></label>
+<label>APK file (200 KB to 30 MB)<input id="apk" type="file" accept=".apk,application/vnd.android.package-archive"></label>
+<label>Screenshots (ek se zyada chun sakte ho)<input id="shots" type="file" accept="image/*" multiple></label>
+<div id="shotThumbs" class="thumbs"></div>
+<label class="check"><input id="feat" type="checkbox"> Upar wali slides mein dikhao (Featured)</label>
+<label>Slide number (1 sab se pehle)<input id="slideOrder" type="number" min="1" max="99" placeholder="1"></label>
 <div class="bar"><i id="pb"></i></div>
 <button class="btn" id="sv">Save</button><button class="btn alt" id="cancel" type="button" hidden>Cancel</button>
 <p id="msg" class="err"></p>
 </form>
+</section>
+<section class="box">
+<h2>Slides ki settings</h2>
+<label class="check"><input id="sliderOn" type="checkbox" checked> Upar wali slides chalao</label>
+<label>Har slide kitne second ruke<input id="sliderSec" type="number" min="2" max="30" value="4"></label>
+<button class="btn" id="saveSettings" type="button">Settings save karo</button>
+<p id="smsg" class="err"></p>
 </section>
 <section class="box">
 <h2>Apps (<span id="cnt">0</span>)</h2>
@@ -104,7 +118,7 @@ textarea{min-height:80px;resize:vertical}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB';
-const MIN=200*1024,MAX=5*1024*1024;
+const MIN=200*1024,MAX=30*1024*1024;
 const ENC_KEY='qa_cfg_enc';
 const OLD_KEY='qa_cfg';
 const GUARD_KEY='qa_pin_guard';
@@ -115,7 +129,7 @@ const cfg=()=>cfgMem;
 const u8d=b=>decodeURIComponent(escape(atob(b)));
 const u8e=s=>btoa(unescape(encodeURIComponent(s)));
 const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
-let db={apps:[]};
+let db={apps:[],settings:{slider:true,sliderSeconds:4}};
 
 /* --- PIN encryption: WebCrypto AES-GCM + PBKDF2 --- */
 const bytesToB64=bytes=>btoa(String.fromCharCode.apply(null,Array.from(bytes)));
@@ -267,8 +281,8 @@ async function delFile(p,message){
   return gh('DELETE','contents/'+p,{message:message,sha:f.sha,branch:cfg().branch});
 }
 async function loadDb(){
-  try{db=JSON.parse(u8d((await getFile('apps.json')).content));if(!db.apps)db.apps=[]}
-  catch(e){if(e.status===404)db={apps:[]};else throw e}
+  try{db=JSON.parse(u8d((await getFile('apps.json')).content));if(!db.apps)db.apps=[];if(!db.settings)db.settings={slider:true,sliderSeconds:4}}
+  catch(e){if(e.status===404)db={apps:[],settings:{slider:true,sliderSeconds:4}};else throw e}
 }
 const saveDb=m=>putFile('apps.json',u8e(JSON.stringify(db,null,1)),m);
 
@@ -289,6 +303,19 @@ function iconB64(file){
   });
 }
 
+function shotB64(file){
+  return new Promise((ok,no)=>{
+    const im=new Image(),u=URL.createObjectURL(file);
+    im.onload=()=>{
+      const maxW=540,scale=Math.min(1,maxW/im.width);
+      const c=document.createElement('canvas');
+      c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.82).split(',')[1]);
+    };
+    im.onerror=no;im.src=u;
+  });
+}
 async function ensureIcons(){
   try{await getFile('icons/icon-512.png');return}catch(e){if(e.status!==404)return}
   for(const s of [192,512]){
@@ -307,14 +334,15 @@ async function ensureIcons(){
 }
 
 function renderList(){
+  const st=db.settings||{};$('#sliderOn').checked=st.slider!==false;$('#sliderSec').value=st.sliderSeconds||4;
   $('#cnt').textContent=db.apps.length;
-  $('#items').innerHTML=db.apps.slice().reverse().map(a=>`<div class="row"><div class="grow"><b>${esc(a.name)}</b><div class="meta">${esc(a.version)} · ${fmt(a.size||0)} · ${esc(a.date||'')}</div></div><button class="mini" data-e="${esc(a.id)}">Edit</button><button class="mini red" data-d="${esc(a.id)}">Delete</button></div>`).join('')||'<p class="meta">No apps yet.</p>';
+  $('#items').innerHTML=db.apps.slice().reverse().map(a=>`<div class="row"><div class="grow"><b>${esc(a.name)}</b><div class="meta">${esc(a.version)} · ${fmt(a.size||0)} · ${esc(a.date||'')}${a.featured?' · Slide '+(a.slideOrder||1):''}${a.screenshots&&a.screenshots.length?' · '+a.screenshots.length+' screenshots':''}</div></div><button class="mini" data-e="${esc(a.id)}">Edit</button><button class="mini red" data-d="${esc(a.id)}">Delete</button></div>`).join('')||'<p class="meta">No apps yet.</p>';
 }
 
 function check(apk,needed){
   if(!apk)return needed?'Select an APK file.':'';
   if(!apk.name.toLowerCase().endsWith('.apk'))return 'Please choose an APK file.';
-  if(apk.size<MIN||apk.size>MAX)return 'File size must be between 200 KB and 5 MB. Your file: '+fmt(apk.size);
+  if(apk.size<MIN||apk.size>MAX)return 'File size must be between 200 KB and 30 MB. Your file: '+fmt(apk.size);
   return '';
 }
 $('#apk').onchange=()=>{const e=check($('#apk').files[0],false);if(e)msg(e,false);else msg('',true)};
@@ -322,7 +350,7 @@ $('#apk').onchange=()=>{const e=check($('#apk').files[0],false);if(e)msg(e,false
 function reset(){
   $('#f').reset();$('#eid').value='';
   $('#ftitle').textContent='Add a new app';
-  $('#cancel').hidden=true;prog(0);
+  $('#cancel').hidden=true;prog(0);$('#shotThumbs').innerHTML='';
 }
 $('#cancel').onclick=()=>{reset();msg('',true)};
 
@@ -331,7 +359,9 @@ function edit(id){
   reset();
   $('#eid').value=id;$('#name').value=a.name;$('#ver').value=a.version||'';$('#desc').value=a.desc||'';
   $('#ftitle').textContent='Edit: '+a.name;$('#cancel').hidden=false;
-  msg('Choose a new APK or icon only if you want to replace it.',true);
+  $('#feat').checked=!!a.featured;$('#slideOrder').value=a.slideOrder||'';
+  $('#shotThumbs').innerHTML=(a.screenshots||[]).map(s=>'<img class="thumb" src="'+esc(s)+'" alt="">').join('');
+  msg('Naya APK ya screenshots sirf tab chuno jab badalna ho. Screenshots chunoge to purane badal jayenge.',true);
   scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -342,7 +372,7 @@ async function del(id){
     await loadDb();
     const t=db.apps.find(x=>x.id===id);
     if(t){
-      for(const p of [t.apk,t.icon]){
+      for(const p of [t.apk,t.icon].concat(t.screenshots||[])){
         if(p){try{await delFile(p,'Delete '+t.name)}catch(e){if(e.status!==404)throw e}}
       }
       db.apps=db.apps.filter(x=>x.id!==id);
@@ -360,7 +390,7 @@ $('#items').onclick=e=>{
 $('#f').onsubmit=async e=>{
   e.preventDefault();
   const name=$('#name').value.trim(),ver=$('#ver').value.trim()||'1.0',desc=$('#desc').value.trim();
-  const apk=$('#apk').files[0],ic=$('#ic').files[0],id=$('#eid').value;
+  const apk=$('#apk').files[0],shotFiles=Array.from($('#shots').files||[]),id=$('#eid').value;
   if(!name)return msg('Enter the app name.',false);
   const er=check(apk,!id);
   if(er)return msg(er,false);
@@ -376,9 +406,19 @@ $('#f').onsubmit=async e=>{
       await putFile(a.apk,await b64(apk),'APK: '+name,prog);
       a.size=apk.size;
     }
-    if(ic){
-      a.icon='icons/'+a.id+'.png';
-      await putFile(a.icon,await iconB64(ic),'Icon: '+name);
+    a.featured=$('#feat').checked;
+    a.slideOrder=parseInt($('#slideOrder').value,10)||1;
+    if(shotFiles.length){
+      const oldShots=a.screenshots||[];
+      a.screenshots=[];
+      for(let i=0;i<shotFiles.length;i++){
+        const path='screenshots/'+a.id+'-'+(i+1)+'.jpg';
+        await putFile(path,await shotB64(shotFiles[i]),'Screenshot: '+name);
+        a.screenshots.push(path);
+      }
+      for(const p of oldShots){
+        if(a.screenshots.indexOf(p)<0){try{await delFile(p,'Delete old screenshot')}catch(e){}}
+      }
     }
     if(isNew)db.apps.push(a);
     await saveDb('Update list');
@@ -388,6 +428,14 @@ $('#f').onsubmit=async e=>{
   $('#sv').disabled=false;
 };
 
+$('#saveSettings').onclick=async()=>{
+  try{
+    await loadDb();
+    db.settings={slider:$('#sliderOn').checked,sliderSeconds:Math.min(30,Math.max(2,parseInt($('#sliderSec').value,10)||4))};
+    await saveDb('Update slider settings');
+    const m=$('#smsg');m.textContent='Settings save ho gayi.';m.className='ok';
+  }catch(e){const m=$('#smsg');m.textContent=e.msg||'Settings save nahi hui.';m.className='err'}
+};
 function show(){
   const hasEnc=!!localStorage.getItem(ENC_KEY);
   const hasOld=!!localStorage.getItem(OLD_KEY);

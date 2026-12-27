@@ -29,6 +29,21 @@
    "screenshots": [
     "screenshots/wheel-louncher-my5kyoz8-1.jpg"
    ]
+  },
+  {
+   "id": "nfc-digital-card-my5plfsa",
+   "name": "NFC digital card",
+   "version": "1.0",
+   "desc": "Make your first impression unforgettable.\nBroadcast your digital business card anywhere with a single tap.\nEffortless networking, instant updates, and complete control over your professional identity.",
+   "date": "2026-12-27",
+   "apk": "apks/nfc-digital-card-my5plfsa.apk",
+   "size": 8999155,
+   "icon": "icons/nfc-digital-card-my5plfsa.png",
+   "featured": false,
+   "slideOrder": 1,
+   "screenshots": [
+    "screenshots/nfc-digital-card-my5plfsa-1.jpg"
+   ]
   }
  ],
  "settings": {

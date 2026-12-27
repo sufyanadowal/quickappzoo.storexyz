@@ -4,7 +4,6 @@ const crypto = require('crypto');
 const app = express();
 
 const ALLOWED_ORIGINS = ['https://quickappzoo.store', 'https://www.quickappzoo.store'];
-// Sirf yehi files padhi ya badli ja sakti hain
 const SAFE_PATH = /^\/contents\/(apps\.json|(apks|icons|screenshots)\/[a-z0-9-]+\.(apk|png|jpg))$/;
 
 const same = (a, b) => {
@@ -23,26 +22,23 @@ app.use((req, res, next) => {
 
 app.get('/', (req, res) => res.json({ ok: true }));
 
-// Pehle khufia key check hoti hai, us ke baad hi data parha jata hai
 function guard(req, res, next) {
-  const { ADMIN_TOKEN, ADMIN_KEY, REPO } = process.env;
-  if (!ADMIN_TOKEN || !ADMIN_KEY || ADMIN_KEY.length < 24 || !REPO) {
+  const GITHUB_KEY = process.env.GITHUB_KEY_FOR_STORE;
+  const MY_PASSWORD = process.env.MY_SECRET_ADMIN_PASSWORD;
+  const REPO = process.env.STORE_REPO_FULL_NAME;
+  if (!GITHUB_KEY || !MY_PASSWORD || MY_PASSWORD.length < 24 || !REPO) {
     return res.status(500).json({ message: 'Server settings mukammal nahi.' });
   }
-  // Address: /repos/KEY/owner/repo/...
   const parts = req.path.split('/');
   const key = parts[2] || '';
   const repo = (parts[3] || '') + '/' + (parts[4] || '');
   const rest = parts.length > 5 ? '/' + parts.slice(5).join('/') : '';
-
-  if (!same(key, ADMIN_KEY)) return res.status(401).json({ message: 'Ijazat nahi.' });
-
+  if (!same(key, MY_PASSWORD)) return res.status(401).json({ message: 'Ijazat nahi.' });
   const rootRead = rest === '' && req.method === 'GET';
   const fileAction = SAFE_PATH.test(rest) && ['GET', 'PUT', 'DELETE'].includes(req.method);
   if (repo.toLowerCase() !== REPO.toLowerCase() || !(rootRead || fileAction)) {
     return res.status(403).json({ message: 'Ye kaam allowed nahi.' });
   }
-
   const q = req.url.indexOf('?');
   req.target = 'https://api.github.com/repos/' + REPO + rest + (q >= 0 ? req.url.slice(q) : '');
   next();
@@ -53,7 +49,7 @@ app.all('/repos/*', guard, express.json({ limit: '45mb' }), async (req, res) => 
     const response = await fetch(req.target, {
       method: req.method,
       headers: {
-        'Authorization': 'Bearer ' + process.env.ADMIN_TOKEN,
+        'Authorization': 'Bearer ' + process.env.GITHUB_KEY_FOR_STORE,
         'Accept': 'application/vnd.github+json',
         'User-Agent': 'Admin-Server',
         'Content-Type': 'application/json'

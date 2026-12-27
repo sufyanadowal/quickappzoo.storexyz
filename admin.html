@@ -91,6 +91,7 @@ textarea{min-height:80px;resize:vertical}
 <label>Version<input id="ver" placeholder="1.0" maxlength="20"></label>
 <label>Description<textarea id="desc" maxlength="300"></textarea></label>
 <label>APK file (200 KB to 30 MB)<input id="apk" type="file" accept=".apk,application/vnd.android.package-archive"></label>
+<label>Logo / Icon image<input id="ic" type="file" accept="image/*"></label>
 <label>Screenshots (ek se zyada chun sakte ho)<input id="shots" type="file" accept="image/*" multiple></label>
 <div id="shotThumbs" class="thumbs"></div>
 <label class="check"><input id="feat" type="checkbox"> Upar wali slides mein dikhao (Featured)</label>
@@ -390,7 +391,7 @@ $('#items').onclick=e=>{
 $('#f').onsubmit=async e=>{
   e.preventDefault();
   const name=$('#name').value.trim(),ver=$('#ver').value.trim()||'1.0',desc=$('#desc').value.trim();
-  const apk=$('#apk').files[0],shotFiles=Array.from($('#shots').files||[]),id=$('#eid').value;
+  const apk=$('#apk').files[0],ic=$('#ic').files[0],shotFiles=Array.from($('#shots').files||[]),id=$('#eid').value;
   if(!name)return msg('Enter the app name.',false);
   const er=check(apk,!id);
   if(er)return msg(er,false);
@@ -405,6 +406,10 @@ $('#f').onsubmit=async e=>{
       a.apk='apks/'+a.id+'.apk';
       await putFile(a.apk,await b64(apk),'APK: '+name,prog);
       a.size=apk.size;
+    }
+    if(ic){
+      a.icon='icons/'+a.id+'.png';
+      await putFile(a.icon,await iconB64(ic),'Icon: '+name);
     }
     a.featured=$('#feat').checked;
     a.slideOrder=parseInt($('#slideOrder').value,10)||1;

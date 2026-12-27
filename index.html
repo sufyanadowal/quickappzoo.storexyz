@@ -21,30 +21,20 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
-:root{
-  --blue-900:#0d2f66; --blue-700:#1565c0; --blue-500:#1e88e5; --blue-100:#dbeafe;
-  --bg:#eaf2fd; --card:#ffffff; --ink:#10243e; --mute:#5b718c; --line:#c9dcf5;
-  --shadow:0 8px 24px rgba(21,101,192,.16);
-}
+:root{--blue-900:#0d2f66;--blue-700:#1565c0;--blue-500:#1e88e5;--blue-100:#dbeafe;--bg:#eaf2fd;--card:#fff;--ink:#10243e;--mute:#5b718c;--line:#c9dcf5;--shadow:0 8px 24px rgba(21,101,192,.16)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.55}
 a{text-decoration:none}
 [hidden]{display:none!important}
-
-/* ---------- Header (blue) ---------- */
 header{background:linear-gradient(135deg,var(--blue-900),var(--blue-700) 55%,var(--blue-500));color:#fff;padding:30px 18px 22px;text-align:center;box-shadow:var(--shadow)}
 header .logo{width:72px;height:72px;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;margin:0 auto 10px}
 header h1{margin:0;font-size:27px;font-weight:700;letter-spacing:.2px}
 header p{margin:5px 0 0;color:#cfe4ff;font-size:15px}
-
-/* ---------- Search bar ---------- */
 .bar{max-width:960px;margin:16px auto 4px;padding:0 16px;display:flex;gap:10px}
 .bar input{flex:1;min-width:0;padding:13px 18px;border:2px solid var(--line);border-radius:999px;font:inherit;background:#fff;color:var(--ink);outline:none}
 .bar input:focus{border-color:var(--blue-500)}
 .btn{background:linear-gradient(135deg,var(--blue-700),var(--blue-500));color:#fff;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer;display:inline-block;box-shadow:0 4px 14px rgba(21,101,192,.35)}
 .btn:active{transform:scale(.97)}
-
-/* ---------- Featured slider ---------- */
 .wrap{max-width:960px;margin:0 auto;padding:0 16px}
 .section-title{font-size:20px;font-weight:700;margin:22px 0 12px;color:var(--blue-900)}
 .slider{position:relative;overflow:hidden;border-radius:22px;box-shadow:var(--shadow)}
@@ -67,8 +57,6 @@ header p{margin:5px 0 0;color:#cfe4ff;font-size:15px}
 .dots{display:flex;gap:7px;justify-content:center;margin:12px 0 2px}
 .dot{width:9px;height:9px;border-radius:999px;background:#a9c6ee;border:0;padding:0;cursor:pointer}
 .dot.on{background:var(--blue-700);width:26px}
-
-/* ---------- Square grid of apps ---------- */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding-bottom:8px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
@@ -78,8 +66,6 @@ header p{margin:5px 0 0;color:#cfe4ff;font-size:15px}
 .card .name{font-weight:700;font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .meta{color:var(--mute);font-size:12.5px;margin:4px 0 12px}
 .card .btn{margin-top:auto;padding:9px 26px;font-size:14.5px}
-
-/* ---------- Detail overlay (screenshots under the app) ---------- */
 .overlay{position:fixed;inset:0;background:rgba(8,30,64,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:22px 20px 28px}
 @media(min-width:640px){.overlay{align-items:center}.sheet{border-radius:26px}}
@@ -95,7 +81,6 @@ header p{margin:5px 0 0;color:#cfe4ff;font-size:15px}
 .shot-ph{flex:none;width:150px;height:270px;border-radius:16px;scroll-snap-align:start;background:linear-gradient(160deg,var(--blue-700),#42a5f5);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px;font-weight:600}
 .shot-ph small{font-weight:400;color:#cfe4ff}
 .d-download{width:100%;text-align:center;margin-top:18px;padding:15px;font-size:17px}
-
 .empty,.foot{text-align:center;color:var(--mute);padding:22px 16px;font-size:14px}
 </style>
 </head>
@@ -113,14 +98,11 @@ header p{margin:5px 0 0;color:#cfe4ff;font-size:15px}
 </div>
 
 <div class="wrap">
-  <!-- Featured / new apps slider -->
   <div id="featuredBox" hidden>
     <h2 class="section-title">⭐ Featured Apps</h2>
     <div class="slider" id="slider"><div class="slides" id="slides"></div></div>
     <div class="dots" id="dots"></div>
   </div>
-
-  <!-- All apps: square grid -->
   <h2 class="section-title">Sab Applications</h2>
   <main id="list" class="grid"></main>
   <p id="empty" class="empty" hidden>No apps yet.</p>
@@ -129,7 +111,6 @@ header p{margin:5px 0 0;color:#cfe4ff;font-size:15px}
 <p id="ios" class="foot" hidden>On iPhone: tap Share, then “Add to Home Screen”.</p>
 <p class="foot">After downloading, your phone may ask permission to install from unknown sources.</p>
 
-<!-- App detail overlay: screenshots live under each app -->
 <div id="overlay" class="overlay" hidden>
   <div class="sheet" id="sheet"></div>
 </div>
@@ -138,17 +119,13 @@ header p{margin:5px 0 0;color:#cfe4ff;font-size:15px}
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = b => b >= 1048576 ? (b/1048576).toFixed(1) + ' MB' : Math.round(b/1024) + ' KB';
-const iconHTML = (a, cls) => {
-  const src = a.icon;
-  return src
-    ? '<img class="' + cls + '" src="' + esc(src) + '" alt="" loading="lazy">'
-    : '<div class="' + cls + '">' + esc((a.name || '?').trim().charAt(0).toUpperCase()) + '</div>';
-};
+const iconHTML = (a, cls) => a.icon
+  ? '<img class="' + cls + '" src="' + esc(a.icon) + '" alt="" loading="lazy">'
+  : '<div class="' + cls + '">' + esc((a.name || '?').trim().charAt(0).toUpperCase()) + '</div>';
 const metaLine = a => 'Version ' + esc(a.version || '1.0') + ' · ' + fmt(a.size || 0) + (a.date ? ' · ' + esc(a.date) : '');
 
 let apps = [], settings = {slider:true, sliderSeconds:4};
 
-/* ---------- Square grid ---------- */
 function renderGrid() {
   const q = $('#q').value.trim().toLowerCase();
   const list = apps.filter(a => (a.name + ' ' + (a.desc || '')).toLowerCase().includes(q));
@@ -163,7 +140,6 @@ function renderGrid() {
   $('#empty').hidden = list.length > 0;
 }
 
-/* ---------- Featured slider (real app data) ---------- */
 let slideIdx = 0, slideTimer = null, featured = [];
 function renderSlider() {
   if (settings.slider === false) { featured = []; $('#featuredBox').hidden = true; clearInterval(slideTimer); return; }
@@ -199,7 +175,6 @@ $('#dots').addEventListener('click', e => {
   const d = e.target.closest('[data-slide]');
   if (d) goSlide(+d.dataset.slide);
 });
-/* Swipe support */
 let touchX = null;
 $('#slider').addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, {passive:true});
 $('#slider').addEventListener('touchend', e => {
@@ -209,7 +184,6 @@ $('#slider').addEventListener('touchend', e => {
   touchX = null;
 }, {passive:true});
 
-/* ---------- App detail: screenshots under THIS app ---------- */
 function shotsHTML(a) {
   const shots = Array.isArray(a.screenshots) ? a.screenshots.filter(Boolean) : [];
   if (shots.length) {
@@ -219,6 +193,17 @@ function shotsHTML(a) {
     '<div class="shot-ph"><div>' + esc(a.name) + '</div><small>Screenshot ' + n + '</small></div>'
   ).join('');
 }
+
+/* ---------- Share: har app ka apna link ---------- */
+function shareApp(a) {
+  const url = location.origin + location.pathname + '?id=' + encodeURIComponent(a.id);
+  const wa = () => { location.href = 'https://wa.me/?text=' + encodeURIComponent(a.name + ' ' + url); };
+  if (navigator.share) {
+    navigator.share({title: a.name, text: a.name, url: url})
+      .catch(err => { if (err.name !== 'AbortError') wa(); });
+  } else wa();
+}
+
 function openApp(id) {
   const a = apps.find(x => String(x.id) === String(id));
   if (!a) return;
@@ -230,31 +215,39 @@ function openApp(id) {
     '<p class="d-desc">' + esc(a.desc || '') + '</p>' +
     '<div class="d-shots-title">Screenshots</div>' +
     '<div class="shots">' + shotsHTML(a) + '</div>' +
-    '<a class="btn d-download" href="' + esc(a.apk) + '" download>⬇ Download APK</a>';
+    '<a class="btn d-download" href="' + esc(a.apk) + '" download>⬇ Download APK</a>' +
+    '<button class="btn d-download" id="shareBtn" type="button">🔗 Share</button>';
   $('#overlay').hidden = false;
   document.body.style.overflow = 'hidden';
   $('#closeBtn').onclick = closeApp;
+  $('#shareBtn').onclick = () => shareApp(a);
 }
 function closeApp() {
   $('#overlay').hidden = true;
   document.body.style.overflow = '';
+  if (location.search) history.replaceState(null, '', location.pathname);
 }
 $('#list').addEventListener('click', e => {
-  if (e.target.closest('[data-dl]')) return; /* download button: direct download */
+  if (e.target.closest('[data-dl]')) return;
   const card = e.target.closest('[data-open]');
   if (card) openApp(card.dataset.open);
 });
 $('#overlay').addEventListener('click', e => { if (e.target === $('#overlay')) closeApp(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeApp(); });
 
-/* ---------- Load apps ---------- */
 fetch('apps.json', {cache:'no-store'})
   .then(r => r.json())
-  .then(j => { apps = (j.apps || []).slice().reverse(); settings = j.settings || settings; renderSlider(); renderGrid(); })
+  .then(j => {
+    apps = (j.apps || []).slice().reverse();
+    settings = j.settings || settings;
+    renderSlider();
+    renderGrid();
+    const id = new URLSearchParams(location.search).get('id');
+    if (id) openApp(id); /* share wale link se seedha app khule */
+  })
   .catch(() => { renderGrid(); });
 $('#q').addEventListener('input', renderGrid);
 
-/* ---------- PWA install + iOS note + service worker ---------- */
 let dp;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; $('#inst').hidden = false; });
 $('#inst').onclick = async () => { if (dp) { dp.prompt(); await dp.userChoice; dp = null; $('#inst').hidden = true; } };

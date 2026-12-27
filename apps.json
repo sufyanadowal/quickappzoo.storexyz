@@ -17,21 +17,6 @@
    ]
   },
   {
-   "id": "wheel-louncher-my5kyoz8",
-   "name": "wheel louncher",
-   "version": "1.0",
-   "desc": "Experience a wheel that turns like a physical gear.\nGlance at the digital clock up top, then glide through your apps using only your up and down buttons.\nIt strips away the visual clutter, presenting a minimal list driven by smooth, tactile movement.\nA uniquely grounded design built for instant spd",
-   "date": "2026-12-27",
-   "apk": "apks/wheel-louncher-my5kyoz8.apk",
-   "size": 3687565,
-   "featured": false,
-   "slideOrder": 1,
-   "screenshots": [
-    "screenshots/wheel-louncher-my5kyoz8-1.jpg"
-   ],
-   "icon": "icons/wheel-louncher-my5kyoz8.png"
-  },
-  {
    "id": "nfc-digital-card-my5plfsa",
    "name": "NFC digital card",
    "version": "1.0",

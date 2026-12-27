@@ -126,7 +126,6 @@ const GUARD_KEY='qa_pin_guard';
 const PBKDF2_ITERATIONS=600000;
 const AUTO_LOCK_MS=5*60*1000;
 let cfgMem=null;
-let pinMem=null; /* PIN sirf yaad-dasht mein, server ko bhejne ke liye. Kahin save nahi hota. */
 const cfg=()=>cfgMem;
 const u8d=b=>decodeURIComponent(escape(atob(b)));
 const u8e=s=>btoa(unescape(encodeURIComponent(s)));
@@ -249,7 +248,6 @@ function armAutoLock(){
   addEventListener(ev,()=>{if(cfgMem)armAutoLock();},{passive:true}));
 function lockApp(){
   cfgMem=null;
-  pinMem=null;
   if(autoLockTimer){clearTimeout(autoLockTimer);autoLockTimer=null;}
   $('#upin').value='';
   show();
@@ -261,7 +259,6 @@ function gh(method,path,body,onProg){
     if(!c)return no({status:401,msg:'Pehle unlock karo.'});
     x.open(method,'https://quickappzoo-storexyz.onrender.com/repos/'+c.owner+'/'+c.repo+(path?'/'+path:''));
     x.setRequestHeader('Accept','application/vnd.github+json');
-    if(pinMem)x.setRequestHeader('X-Admin-Pin',pinMem);
     if(onProg&&x.upload)x.upload.onprogress=e=>{if(e.lengthComputable)onProg(e.loaded/e.total)};
     x.onload=()=>{
       let j=null;try{j=JSON.parse(x.responseText)}catch(e){}
@@ -467,10 +464,8 @@ $('#unlockBtn').onclick=async()=>{
   if(!pin)return $('#uerr').textContent='PIN likho.';
   try{
     cfgMem=await decryptStored(pin);
-    pinMem=pin;
   }catch(e){
     cfgMem=null;
-    pinMem=null;
     $('#upin').value='';
     const lockedFor=noteWrongPin();
     if(lockedFor)return; /* refreshLockoutUI ne waqt dikha diya hai */
@@ -499,7 +494,6 @@ $('#forgetBtn').onclick=()=>{
   localStorage.removeItem(OLD_KEY);
   localStorage.removeItem(GUARD_KEY);
   cfgMem=null;
-  pinMem=null;
   show();
 };
 
@@ -522,7 +516,6 @@ $('#migrateBtn').onclick=async()=>{
   }
   localStorage.removeItem(OLD_KEY);
   cfgMem=cleanCfg;
-  pinMem=pin;
   $('#mpin').value='';$('#mpin2').value='';
   show();
   armAutoLock();
@@ -546,7 +539,6 @@ $('#go').onclick=async()=>{
   if(bad)return $('#lerr').textContent=bad;
   $('#lerr').textContent='';
   cfgMem=c;
-  pinMem=pin;
   try{
     await gh('GET','');
     await encryptAndStore(c,pin);
@@ -557,7 +549,6 @@ $('#go').onclick=async()=>{
     await start();
   }catch(e){
     cfgMem=null;
-    pinMem=null;
     show();
     $('#lerr').textContent=e.status===404?'Repository or branch not found.':(e.msg||'Login nahi ho saka.');
   }
@@ -569,7 +560,6 @@ $('#out').onclick=()=>{
   localStorage.removeItem(OLD_KEY);
   localStorage.removeItem(GUARD_KEY);
   cfgMem=null;
-  pinMem=null;
   location.reload();
 };
 

@@ -139,7 +139,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = b => b >= 1048576 ? (b/1048576).toFixed(1) + ' MB' : Math.round(b/1024) + ' KB';
 const iconHTML = (a, cls) => {
-  const src = a.icon || (Array.isArray(a.screenshots) && a.screenshots[0]);
+  const src = a.icon;
   return src
     ? '<img class="' + cls + '" src="' + esc(src) + '" alt="" loading="lazy">'
     : '<div class="' + cls + '">' + esc((a.name || '?').trim().charAt(0).toUpperCase()) + '</div>';

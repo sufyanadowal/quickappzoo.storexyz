@@ -1,22 +1,6 @@
 {
  "apps": [
   {
-   "id": "prompt-pop-my5117jk",
-   "name": "Prompt pop",
-   "version": "1.0",
-   "desc": "Use Gemini api and other ai api they make save api in google secret they work as prompt enginring and use ful for app and they ma once to get all project once even in single time to get 60 % more efishant result and save app limits (we try to secure app and we not collect any data if key open reset",
-   "date": "2026-12-26",
-   "apk": "apks/prompt-pop-my5117jk.apk",
-   "size": 3948715,
-   "featured": true,
-   "slideOrder": 1,
-   "screenshots": [
-    "screenshots/prompt-pop-my5117jk-1.jpg",
-    "screenshots/prompt-pop-my5117jk-2.jpg",
-    "screenshots/prompt-pop-my5117jk-3.jpg"
-   ]
-  },
-  {
    "id": "nfc-digital-card-my5plfsa",
    "name": "NFC digital card",
    "version": "1.0",

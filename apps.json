@@ -59,6 +59,21 @@
    "screenshots": [
     "screenshots/wa-auto-answer-my5up9u0-1.jpg"
    ]
+  },
+  {
+   "id": "urdu-tts-my5v44uy",
+   "name": "Urdu TTS",
+   "version": "1.0",
+   "desc": "اردو آواز (Urdu TTS)\nکسی بھی اردو تحریر کو صاف، قدرتی اور تیز آواز میں سنیں۔ پڑھنے، سننے اور روزمرہ کے پیغامات کے لیے سادہ اور بھروسہ مند ٹیکسٹ ٹو اسپیچ ایپ، جو اوپن سورس گٹ ہب ریپوزٹری کی بنیاد پر تیار کی گئی ہے اور پرو گارڈ آپٹیمائزیشن کے ساتھ آتی ہے۔",
+   "date": "2026-12-27",
+   "apk": "apks/urdu-tts-my5v44uy.apk",
+   "size": 4095213,
+   "icon": "icons/urdu-tts-my5v44uy.png",
+   "featured": true,
+   "slideOrder": 1,
+   "screenshots": [
+    "screenshots/urdu-tts-my5v44uy-1.jpg"
+   ]
   }
  ],
  "settings": {

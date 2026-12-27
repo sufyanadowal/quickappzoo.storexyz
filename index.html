@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1565c0">
+<meta name="color-scheme" content="light">
 <title>QuickAppZoo – Free Android Apps, Direct APK Download</title>
 <meta name="description" content="Free, lightweight Android apps: keyboard, launcher, browser and more. Direct APK downloads, no sign-up.">
 <link rel="canonical" href="https://quickappzoo.store/">
@@ -21,216 +22,191 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
-:root{
-  --blue-900:#0d2f66; --blue-700:#1565c0; --blue-500:#1e88e5; --blue-100:#dbeafe;
-  --bg:#eaf2fd; --card:#ffffff; --ink:#10243e; --mute:#5b718c; --line:#c9dcf5;
-  --shadow:0 8px 24px rgba(21,101,192,.16);
-}
+:root{--navy:#14245c;--blue:#1565c0;--bg:#eef3ff;--ink:#10243e;--mute:#566a88}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.55}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:system-ui,Roboto,sans-serif;line-height:1.5;padding-bottom:env(safe-area-inset-bottom)}
 a{text-decoration:none}
 [hidden]{display:none!important}
-
-/* ---------- Header (blue) ---------- */
-header{background:linear-gradient(135deg,var(--blue-900),var(--blue-700) 55%,var(--blue-500));color:#fff;padding:30px 18px 22px;text-align:center;box-shadow:var(--shadow)}
-header .logo{width:72px;height:72px;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;margin:0 auto 10px}
-header h1{margin:0;font-size:27px;font-weight:700;letter-spacing:.2px}
-header p{margin:5px 0 0;color:#cfe4ff;font-size:15px}
-
-/* ---------- Search bar ---------- */
-.bar{max-width:960px;margin:16px auto 4px;padding:0 16px;display:flex;gap:10px}
-.bar input{flex:1;min-width:0;padding:13px 18px;border:2px solid var(--line);border-radius:999px;font:inherit;background:#fff;color:var(--ink);outline:none}
-.bar input:focus{border-color:var(--blue-500)}
-.btn{background:linear-gradient(135deg,var(--blue-700),var(--blue-500));color:#fff;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer;display:inline-block;box-shadow:0 4px 14px rgba(21,101,192,.35)}
-.btn:active{transform:scale(.97)}
-
-/* ---------- Featured slider ---------- */
+header{background:linear-gradient(120deg,#14245c,#1565c0 45%,#7c3aed 75%,#ec4899);color:#fff;text-align:center;padding:calc(26px + env(safe-area-inset-top)) 18px 24px;border-radius:0 0 30px 30px}
+.logo{width:68px;height:68px;border-radius:20px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;margin:0 auto 10px}
+header h1{margin:0;font-size:25px;line-height:1.25}
+header p{margin:5px 0 0;color:#e6eeff}
 .wrap{max-width:960px;margin:0 auto;padding:0 16px}
-.section-title{font-size:20px;font-weight:700;margin:22px 0 12px;color:var(--blue-900)}
-.slider{position:relative;overflow:hidden;border-radius:22px;box-shadow:var(--shadow)}
-.slides{display:flex;transition:transform .45s ease}
-.slide{min-width:100%;color:#fff;padding:26px 22px;display:flex;gap:18px;align-items:center;position:relative;overflow:hidden}
-.slide::before{content:'';position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.14);right:-70px;top:-110px}
-.slide::after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.10);left:-50px;bottom:-80px}
-.slide>*{position:relative;z-index:1}
-.slide.c0{background:linear-gradient(120deg,#0d2f66,#1565c0 55%,#42a5f5)}
-.slide.c1{background:linear-gradient(120deg,#4a148c,#7b1fa2 55%,#ba68c8)}
-.slide.c2{background:linear-gradient(120deg,#004d40,#00897b 55%,#4db6ac)}
-.slide.c3{background:linear-gradient(120deg,#bf360c,#e64a19 55%,#ff8a65)}
-.slide.c4{background:linear-gradient(120deg,#880e4f,#c2185b 55%,#f06292)}
-.slide.c5{background:linear-gradient(120deg,#1a237e,#3949ab 55%,#7986cb)}
-.slide .s-icon{width:84px;height:84px;border-radius:22px;object-fit:cover;flex:none;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700}
-.slide h2{margin:0 0 4px;font-size:23px}
-.slide .s-meta{color:#bcd8ff;font-size:13px;margin-bottom:6px}
-.slide p{margin:0 0 14px;color:#e3efff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.slide .btn{background:#fff;color:var(--blue-700);box-shadow:none}
-.dots{display:flex;gap:7px;justify-content:center;margin:12px 0 2px}
-.dot{width:9px;height:9px;border-radius:999px;background:#a9c6ee;border:0;padding:0;cursor:pointer}
-.dot.on{background:var(--blue-700);width:26px}
-
-/* ---------- Square grid of apps ---------- */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding-bottom:8px}
-@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 14px 16px;text-align:center;box-shadow:0 3px 12px rgba(21,101,192,.08);cursor:pointer;display:flex;flex-direction:column;align-items:center}
-.card:active{transform:scale(.98)}
-.card .ic{width:76px;height:76px;border-radius:20px;object-fit:cover;background:var(--blue-100);color:var(--blue-700);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;margin-bottom:10px}
-.card .name{font-weight:700;font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .meta{color:var(--mute);font-size:12.5px;margin:4px 0 12px}
-.card .btn{margin-top:auto;padding:9px 26px;font-size:14.5px}
-
-/* ---------- Detail overlay (screenshots under the app) ---------- */
-.overlay{position:fixed;inset:0;background:rgba(8,30,64,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:22px 20px 28px}
-@media(min-width:640px){.overlay{align-items:center}.sheet{border-radius:26px}}
-.sheet .close{float:right;background:var(--blue-100);color:var(--blue-700);border:0;width:38px;height:38px;border-radius:999px;font-size:19px;cursor:pointer}
-.d-head{display:flex;gap:16px;align-items:center;margin-bottom:6px}
-.d-head .ic{width:88px;height:88px;border-radius:24px;object-fit:cover;background:var(--blue-100);color:var(--blue-700);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;flex:none}
-.d-head h2{margin:0;font-size:23px;line-height:1.25}
-.d-head .meta{color:var(--mute);font-size:13.5px;margin-top:3px}
-.d-desc{margin:14px 0 4px;font-size:15px}
-.d-shots-title{font-weight:700;font-size:16px;margin:18px 0 10px;color:var(--blue-900)}
-.shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.shot{flex:none;width:150px;height:270px;border-radius:16px;object-fit:cover;scroll-snap-align:start;border:1px solid var(--line)}
-.shot-ph{flex:none;width:150px;height:270px;border-radius:16px;scroll-snap-align:start;background:linear-gradient(160deg,var(--blue-700),#42a5f5);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px;font-weight:600}
-.shot-ph small{font-weight:400;color:#cfe4ff}
-.d-download{width:100%;text-align:center;margin-top:18px;padding:15px;font-size:17px}
-
-.empty,.foot{text-align:center;color:var(--mute);padding:22px 16px;font-size:14px}
+.bar{display:flex;gap:10px;margin-top:16px}
+.bar input{flex:1;min-width:0;padding:13px 18px;border:2px solid #c3d3f5;border-radius:999px;font:inherit;background:#fff;color:var(--ink)}
+.btn{background:linear-gradient(120deg,#1565c0,#7c3aed);color:#fff;border:0;border-radius:999px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer;display:inline-block}
+h2.title{font-size:20px;margin:22px 0 12px;color:var(--navy)}
+.slider{overflow:hidden;border-radius:26px;box-shadow:0 12px 28px rgba(60,40,160,.28)}
+.slides{display:flex;transition:transform .5s ease}
+.slide{flex:0 0 100%;min-width:0;min-height:230px;color:#fff;padding:24px 18px;display:flex;gap:16px;align-items:center;position:relative;overflow:hidden;cursor:pointer}
+.slide::before,.slide::after{content:'';position:absolute;border-radius:50%}
+.slide::before{width:230px;height:230px;right:-60px;top:-100px;background:rgba(255,230,0,.35)}
+.slide::after{width:170px;height:170px;left:-50px;bottom:-90px;background:rgba(0,255,220,.3)}
+.slide>*{position:relative;z-index:1;min-width:0}
+.c0{background:linear-gradient(120deg,#2b32b2,#1488cc 55%,#00c6a7)}
+.c1{background:linear-gradient(120deg,#6a11cb,#c026d3 55%,#ff4d8d)}
+.c2{background:linear-gradient(120deg,#c81d4e,#f5515f 45%,#e8720c)}
+.c3{background:linear-gradient(120deg,#05668d,#028a6a 55%,#4c9a2a)}
+.slide h3{margin:0;font-size:22px;line-height:1.25}
+.slide .s-meta{font-size:12.5px;opacity:.9;margin:4px 0}
+.slide p{margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.slide .btn{background:#fff;color:var(--navy)}
+.ic{width:76px;height:76px;flex:none;border-radius:20px;overflow:hidden;background:#dbe6ff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800}
+.ic img{width:100%;height:100%;object-fit:cover}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:12px}
+.dot{width:9px;height:9px;border-radius:999px;background:#b5c4ea;border:0;padding:0;transition:width .3s}
+.dot.on{background:#7c3aed;width:26px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:#fff;border-top:5px solid #1488cc;border-radius:20px;padding:16px 10px;text-align:center;box-shadow:0 5px 16px rgba(40,60,150,.12);display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.card:nth-child(4n+2){border-color:#c026d3}
+.card:nth-child(4n+3){border-color:#f5515f}
+.card:nth-child(4n+4){border-color:#028a6a}
+.card .name{font-weight:700;margin-top:10px}
+.meta{color:var(--mute);font-size:12.5px;margin:4px 0 12px}
+.card .btn{margin-top:auto}
+.foot,.empty{text-align:center;color:var(--mute);padding:22px 16px;font-size:14px}
+.overlay{position:fixed;inset:0;background:rgba(10,20,60,.6);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+.close{float:right;background:#dbe6ff;color:var(--blue);border:0;width:38px;height:38px;border-radius:50%;font-size:18px}
+.head{display:flex;gap:14px;align-items:center}
+.head h2{margin:0;font-size:22px}
+.head .meta{margin:3px 0 0}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.shots img{flex:none;width:170px;height:auto;align-self:flex-start;border-radius:16px;border:1px solid #c3d3f5;scroll-snap-align:start}
+.full{display:block;text-align:center;margin-top:18px;padding:14px}
 </style>
 </head>
 <body>
-
 <header>
   <div class="logo">Q</div>
   <h1>QuickAppZoo – Free Android Apps</h1>
   <p>Simple, safe and free apps</p>
 </header>
 
-<div class="bar">
-  <input id="q" type="search" placeholder="Search apps…">
-  <button id="inst" class="btn" hidden>Install</button>
-</div>
-
 <div class="wrap">
-  <!-- Featured / new apps slider -->
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search apps…">
+    <button id="inst" class="btn" hidden>Install</button>
+  </div>
   <div id="featuredBox" hidden>
-    <h2 class="section-title">⭐ Featured Apps</h2>
+    <h2 class="title">⭐ Featured Apps</h2>
     <div class="slider" id="slider"><div class="slides" id="slides"></div></div>
     <div class="dots" id="dots"></div>
   </div>
-
-  <!-- All apps: square grid -->
-  <h2 class="section-title">Sab Applications</h2>
+  <h2 class="title">Sab Applications</h2>
   <main id="list" class="grid"></main>
-  <p id="empty" class="empty" hidden>No apps yet.</p>
+  <p id="empty" class="empty" hidden>No apps found.</p>
 </div>
 
 <p id="ios" class="foot" hidden>On iPhone: tap Share, then “Add to Home Screen”.</p>
 <p class="foot">After downloading, your phone may ask permission to install from unknown sources.</p>
-
-<!-- App detail overlay: screenshots live under each app -->
-<div id="overlay" class="overlay" hidden>
-  <div class="sheet" id="sheet"></div>
-</div>
+<div id="overlay" class="overlay" hidden><div class="sheet" id="sheet"></div></div>
 
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = b => b >= 1048576 ? (b/1048576).toFixed(1) + ' MB' : Math.round(b/1024) + ' KB';
-const iconHTML = (a, cls) => {
-  const src = a.icon;
-  return src
-    ? '<img class="' + cls + '" src="' + esc(src) + '" alt="" loading="lazy">'
-    : '<div class="' + cls + '">' + esc((a.name || '?').trim().charAt(0).toUpperCase()) + '</div>';
-};
-const metaLine = a => 'Version ' + esc(a.version || '1.0') + ' · ' + fmt(a.size || 0) + (a.date ? ' · ' + esc(a.date) : '');
+const fmt = b => b >= 1048576 ? (b/1048576).toFixed(1) + ' MB' : Math.round((b||0)/1024) + ' KB';
+const metaLine = a => 'Version ' + esc(a.version || '1.0') + ' · ' + fmt(a.size) + (a.date ? ' · ' + esc(a.date) : '');
+/* apk ka naam: apps/wheel.apk -> wheel */
+const baseName = a => String(a.apk || '').split('/').pop().replace(/\.apk.*$/i, '');
+const urlOf = x => typeof x === 'string' ? x : (x && (x.url || x.src || x.path)) || '';
+
+/* Image na mile to agla naam try karo, phir hata do */
+function nextImg(img) {
+  const rest = (img.dataset.next || '').split('|').filter(Boolean);
+  if (rest.length) { img.src = rest.shift(); img.dataset.next = rest.join('|'); return; }
+  const box = img.parentNode;
+  img.remove();
+  if (box && box.classList.contains('shots') && !box.querySelector('img')) box.textContent = 'Screenshots abhi upload nahi hue.';
+}
+const imgHTML = (list, alt) => '<img src="' + esc(list[0]) + '" data-next="' + esc(list.slice(1).join('|')) + '" alt="' + esc(alt) + '" onerror="nextImg(this)">';
+
+function iconHTML(a) {
+  const own = urlOf(a.icon || a.iconUrl || a.image || a.logo);
+  const b = baseName(a);
+  const list = [own].concat(['png','jpg','webp'].map(e => 'icons/' + b + '.' + e)).filter(Boolean);
+  const letter = esc(String(a.name || '?').trim().charAt(0).toUpperCase());
+  /* letter sirf tab nazar aata hai jab koi image na mile */
+  return '<div class="ic" data-l="' + letter + '">' + imgHTML(list, '') + '</div>';
+}
+new MutationObserver(() => document.querySelectorAll('.ic:empty').forEach(d => d.textContent = d.dataset.l))
+  .observe(document.body, {childList:true, subtree:true});
+
+function shotsHTML(a) {
+  let s = a.screenshots || a.shots || a.images || [];
+  s = (Array.isArray(s) ? s : [s]).map(urlOf).filter(Boolean);
+  if (s.length) return s.map(u => imgHTML([u], a.name + ' screenshot')).join('');
+  const b = baseName(a);
+  return [1,2,3,4].map(n => imgHTML(['png','jpg','webp'].map(e => 'screenshots/' + b + '-' + n + '.' + e), a.name + ' screenshot')).join('');
+}
 
 let apps = [], settings = {slider:true, sliderSeconds:4};
+let idx = 0, timer = null, count = 0;
 
-/* ---------- Square grid ---------- */
 function renderGrid() {
   const q = $('#q').value.trim().toLowerCase();
   const list = apps.filter(a => (a.name + ' ' + (a.desc || '')).toLowerCase().includes(q));
   $('#list').innerHTML = list.map(a =>
-    '<div class="card" data-open="' + esc(a.id) + '">' +
-      iconHTML(a, 'ic') +
-      '<div class="name">' + esc(a.name) + '</div>' +
-      '<div class="meta">' + metaLine(a) + '</div>' +
-      '<a class="btn" href="' + esc(a.apk) + '" download data-dl="1">Download</a>' +
-    '</div>'
+    '<div class="card" data-open="' + esc(a.id) + '">' + iconHTML(a) +
+    '<div class="name">' + esc(a.name) + '</div><div class="meta">' + metaLine(a) + '</div>' +
+    '<a class="btn" href="' + esc(a.apk) + '" download>Download</a></div>'
   ).join('');
   $('#empty').hidden = list.length > 0;
 }
 
-/* ---------- Featured slider (real app data) ---------- */
-let slideIdx = 0, slideTimer = null, featured = [];
 function renderSlider() {
-  if (settings.slider === false) { featured = []; $('#featuredBox').hidden = true; clearInterval(slideTimer); return; }
-  featured = apps.filter(a => a.featured)
-    .sort((x,y) => (x.slideOrder||99) - (y.slideOrder||99))
+  clearInterval(timer);
+  /* featured pehle, baqi apps baad mein, taake slide ho sake */
+  const list = apps.slice()
+    .sort((x,y) => (!!y.featured - !!x.featured) || ((x.slideOrder||99) - (y.slideOrder||99)))
     .slice(0, 8);
-  if (!featured.length) featured = apps.slice(0, 5);
-  $('#featuredBox').hidden = featured.length === 0;
-  if (!featured.length) return;
-  $('#slides').innerHTML = featured.map((a, i) =>
-    '<div class="slide c' + (i % 6) + '">' +
-      iconHTML(a, 's-icon') +
-      '<div><h2>' + esc(a.name) + '</h2>' +
-      '<div class="s-meta">' + metaLine(a) + '</div>' +
-      '<p>' + esc(a.desc || '') + '</p>' +
-      '<a class="btn" href="' + esc(a.apk) + '" download>⬇ Download</a></div>' +
-    '</div>'
+  count = settings.slider === false ? 0 : list.length;
+  $('#featuredBox').hidden = !count;
+  if (!count) return;
+  $('#slides').innerHTML = list.map((a, i) =>
+    '<div class="slide c' + (i % 4) + '" data-open="' + esc(a.id) + '">' + iconHTML(a) +
+    '<div><h3>' + esc(a.name) + '</h3><div class="s-meta">' + metaLine(a) + '</div>' +
+    '<p>' + esc(a.desc || '') + '</p><a class="btn" href="' + esc(a.apk) + '" download>⬇ Download</a></div></div>'
   ).join('');
-  $('#dots').innerHTML = featured.map((_, i) =>
-    '<button class="dot' + (i === 0 ? ' on' : '') + '" data-slide="' + i + '" aria-label="Slide ' + (i+1) + '"></button>'
-  ).join('');
-  goSlide(0);
-  clearInterval(slideTimer);
-  if (featured.length > 1) slideTimer = setInterval(() => goSlide(slideIdx + 1), Math.max(2, settings.sliderSeconds || 4) * 1000);
+  $('#dots').innerHTML = count > 1 ? list.map((_, i) => '<button class="dot" data-slide="' + i + '" aria-label="Slide ' + (i+1) + '"></button>').join('') : '';
+  go(0);
+  play();
 }
-function goSlide(i) {
-  if (!featured.length) return;
-  slideIdx = ((i % featured.length) + featured.length) % featured.length;
-  $('#slides').style.transform = 'translateX(-' + (slideIdx * 100) + '%)';
-  document.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === slideIdx));
+function go(i) {
+  if (!count) return;
+  idx = (i + count) % count;
+  $('#slides').style.transform = 'translateX(-' + (idx * 100) + '%)';
+  document.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === idx));
+}
+function play() {
+  clearInterval(timer);
+  if (count > 1) timer = setInterval(() => go(idx + 1), Math.max(2, settings.sliderSeconds || 4) * 1000);
 }
 $('#dots').addEventListener('click', e => {
   const d = e.target.closest('[data-slide]');
-  if (d) goSlide(+d.dataset.slide);
+  if (d) { go(+d.dataset.slide); play(); }
 });
-/* Swipe support */
-let touchX = null;
-$('#slider').addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, {passive:true});
+let startX = null;
+$('#slider').addEventListener('touchstart', e => { startX = e.touches[0].clientX; clearInterval(timer); }, {passive:true});
 $('#slider').addEventListener('touchend', e => {
-  if (touchX === null) return;
-  const dx = e.changedTouches[0].clientX - touchX;
-  if (Math.abs(dx) > 40) goSlide(slideIdx + (dx < 0 ? 1 : -1));
-  touchX = null;
+  const dx = e.changedTouches[0].clientX - startX;
+  if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+  play();
 }, {passive:true});
+$('#slider').addEventListener('touchcancel', play);
 
-/* ---------- App detail: screenshots under THIS app ---------- */
-function shotsHTML(a) {
-  const shots = Array.isArray(a.screenshots) ? a.screenshots.filter(Boolean) : [];
-  if (shots.length) {
-    return shots.map(s => '<img class="shot" src="' + esc(s) + '" alt="' + esc(a.name) + ' screenshot" loading="lazy">').join('');
-  }
-  return [1,2,3].map(n =>
-    '<div class="shot-ph"><div>' + esc(a.name) + '</div><small>Screenshot ' + n + '</small></div>'
-  ).join('');
-}
 function openApp(id) {
   const a = apps.find(x => String(x.id) === String(id));
   if (!a) return;
   $('#sheet').innerHTML =
     '<button class="close" id="closeBtn" aria-label="Close">✕</button>' +
-    '<div class="d-head">' + iconHTML(a, 'ic') +
-      '<div><h2>' + esc(a.name) + '</h2><div class="meta">' + metaLine(a) + '</div></div>' +
-    '</div>' +
-    '<p class="d-desc">' + esc(a.desc || '') + '</p>' +
-    '<div class="d-shots-title">Screenshots</div>' +
+    '<div class="head">' + iconHTML(a) + '<div><h2>' + esc(a.name) + '</h2><div class="meta">' + metaLine(a) + '</div></div></div>' +
+    '<p>' + esc(a.desc || '') + '</p><h3>Screenshots</h3>' +
     '<div class="shots">' + shotsHTML(a) + '</div>' +
-    '<a class="btn d-download" href="' + esc(a.apk) + '" download>⬇ Download APK</a>';
+    '<a class="btn full" href="' + esc(a.apk) + '" download>⬇ Download APK</a>';
   $('#overlay').hidden = false;
   document.body.style.overflow = 'hidden';
   $('#closeBtn').onclick = closeApp;
@@ -239,22 +215,20 @@ function closeApp() {
   $('#overlay').hidden = true;
   document.body.style.overflow = '';
 }
-$('#list').addEventListener('click', e => {
-  if (e.target.closest('[data-dl]')) return; /* download button: direct download */
-  const card = e.target.closest('[data-open]');
-  if (card) openApp(card.dataset.open);
-});
+['#list','#slider'].forEach(s => $(s).addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  const c = e.target.closest('[data-open]');
+  if (c) openApp(c.dataset.open);
+}));
 $('#overlay').addEventListener('click', e => { if (e.target === $('#overlay')) closeApp(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeApp(); });
 
-/* ---------- Load apps ---------- */
 fetch('apps.json', {cache:'no-store'})
   .then(r => r.json())
   .then(j => { apps = (j.apps || []).slice().reverse(); settings = j.settings || settings; renderSlider(); renderGrid(); })
-  .catch(() => { renderGrid(); });
+  .catch(() => { $('#empty').hidden = false; });
 $('#q').addEventListener('input', renderGrid);
 
-/* ---------- PWA install + iOS note + service worker ---------- */
 let dp;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; $('#inst').hidden = false; });
 $('#inst').onclick = async () => { if (dp) { dp.prompt(); await dp.userChoice; dp = null; $('#inst').hidden = true; } };

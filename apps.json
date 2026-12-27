@@ -44,6 +44,21 @@
    "screenshots": [
     "screenshots/apk-keeper-my5soiu8-1.jpg"
    ]
+  },
+  {
+   "id": "wa-auto-answer-my5up9u0",
+   "name": "WA auto answer",
+   "version": "1.0",
+   "desc": "Never miss a message again.\nAutomate your WhatsApp responses with smart manual rules and instant replies.\nSave time and keep chats moving smoothly",
+   "date": "2026-12-27",
+   "apk": "apks/wa-auto-answer-my5up9u0.apk",
+   "size": 26442648,
+   "icon": "icons/wa-auto-answer-my5up9u0.png",
+   "featured": true,
+   "slideOrder": 3,
+   "screenshots": [
+    "screenshots/wa-auto-answer-my5up9u0-1.jpg"
+   ]
   }
  ],
  "settings": {

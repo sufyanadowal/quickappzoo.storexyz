@@ -74,6 +74,21 @@
    "screenshots": [
     "screenshots/urdu-tts-my5v44uy-1.jpg"
    ]
+  },
+  {
+   "id": "one-click-browser-my6bkmqy",
+   "name": "One click browser",
+   "version": "1.0",
+   "desc": "One-tap private browser with shield protection.",
+   "date": "2026-12-27",
+   "apk": "apks/one-click-browser-my6bkmqy.apk",
+   "size": 4312497,
+   "icon": "icons/one-click-browser-my6bkmqy.png",
+   "featured": false,
+   "slideOrder": 1,
+   "screenshots": [
+    "screenshots/one-click-browser-my6bkmqy-1.jpg"
+   ]
   }
  ],
  "settings": {

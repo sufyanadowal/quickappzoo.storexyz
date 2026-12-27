@@ -74,6 +74,8 @@ textarea{min-height:80px;resize:vertical}
 <section id="login" class="box" hidden>
 <h2>Log in</h2>
 <label>GitHub username<input id="o" autocapitalize="off" autocomplete="username"></label>
+<label>Admin key (chhupi rahegi)<input id="ak" type="password" autocapitalize="off" autocomplete="off"></label>
+<button id="akShow" class="btn alt" type="button">Key dikhao / chhupao</button>
 <label>Repository name<input id="r" autocapitalize="off"></label>
 <label>Branch<input id="b" value="main" autocapitalize="off"></label>
 <label>Naya PIN (kam az kam 6 hindsay)<input id="pin" type="password" inputmode="numeric" autocomplete="new-password"></label>
@@ -531,8 +533,12 @@ $('#migrateDiscard').onclick=()=>{
   show();
 };
 
+$('#akShow').onclick=()=>{const i=$('#ak');i.type=i.type==='password'?'text':'password'};
 $('#go').onclick=async()=>{
-  const c={owner:$('#o').value.trim(),repo:$('#r').value.trim(),branch:$('#b').value.trim()||'main'};
+  const ak=$('#ak').value.trim();
+  if(!ak||ak.length<24)return $('#lerr').textContent='Admin key kam az kam 24 harf ki likho.';
+  if(/[\s/]/.test(ak))return $('#lerr').textContent='Admin key mein space ya / nahi hona chahiye.';
+  const c={owner:ak+'/'+$('#o').value.trim(),repo:$('#r').value.trim(),branch:$('#b').value.trim()||'main'};
   const pin=$('#pin').value,pin2=$('#pin2').value;
   if(!c.owner||!c.repo)return $('#lerr').textContent='Username aur repository name likho.';
   const bad=validPin(pin,pin2);
@@ -543,7 +549,7 @@ $('#go').onclick=async()=>{
     await gh('GET','');
     await encryptAndStore(c,pin);
     localStorage.removeItem(OLD_KEY);
-    $('#pin').value='';$('#pin2').value='';
+    $('#pin').value='';$('#pin2').value='';$('#ak').value='';$('#ak').type='password';
     show();
     armAutoLock();
     await start();

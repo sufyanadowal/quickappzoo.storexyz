@@ -1,4 +1,4 @@
-const C='store-v1';
+const C='store-v2';
 const SHELL=['./','index.html','admin.html','manifest.webmanifest','admin.webmanifest'];
 
 self.addEventListener('install',e=>{

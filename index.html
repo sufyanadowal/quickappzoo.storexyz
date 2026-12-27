@@ -255,7 +255,6 @@ function closeApp() {
   if (location.search) history.replaceState(null, '', location.pathname);
 }
 $('#list').addEventListener('click', e => {
-  if (sh) { const a = apps.find(x => String(x.id) === sh.dataset.share); if (a) shareApp(a); return; }
   if (e.target.closest('[data-dl]')) return; /* download button: direct download */
   const card = e.target.closest('[data-open]');
   if (card) openApp(card.dataset.open);

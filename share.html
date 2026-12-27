@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickAppZoo – Free Android Apps</title>
+<meta property="og:title" content="QuickAppZoo – Free Android Apps">
+<meta property="og:description" content="Free, lightweight Android apps. Direct APK downloads.">
+<meta property="og:image" content="https://quickappzoo.store/share-card.png">
+<style>
+body{margin:0;background:#eaf2fd;color:#10243e;font-family:system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:16px}
+.box{background:#fff;border-radius:20px;padding:18px;margin-bottom:14px;text-align:center}
+.icon{width:88px;height:88px;border-radius:20px}
+.btn{display:inline-block;background:#1565c0;color:#fff;border:0;border-radius:99px;padding:11px 22px;margin:6px;font:inherit;font-weight:600;text-decoration:none}
+.shots{display:flex;gap:8px;overflow-x:auto}
+.shots img{height:320px;border-radius:12px}
+p{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main id="list">Loading…</main>
+<script>
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('list');
+const id=new URLSearchParams(location.search).get('id');
+const link=a=>location.origin+location.pathname+'?id='+encodeURIComponent(a.id);
+
+fetch('apps.json?t='+Date.now()).then(r=>r.json()).then(db=>{
+  const all=(db.apps||[]).slice().reverse();
+  const one=all.filter(a=>a.id===id);
+  const apps=one.length?one:all;
+  list.innerHTML=apps.map(a=>`<div class="box">
+    ${a.icon?`<img class="icon" src="${esc(a.icon)}" alt="">`:''}
+    <h2>${esc(a.name)}</h2>
+    <div>Version ${esc(a.version)} · ${((a.size||0)/1048576).toFixed(1)} MB</div>
+    <p>${esc(a.desc)}</p>
+    ${one.length?`<div class="shots">${(a.screenshots||[]).map(s=>`<img src="${esc(s)}" alt="">`).join('')}</div>`:''}
+    ${a.apk?`<a class="btn" href="${esc(a.apk)}" download>Download</a>`:''}
+    <button class="btn" data-id="${esc(a.id)}">Share</button>
+  </div>`).join('')+(one.length?'<div class="box"><a class="btn" href="/">All Apps</a></div>':'');
+
+  list.onclick=e=>{
+    const a=all.find(x=>x.id===e.target.dataset.id);
+    if(!a)return;
+    const url=link(a);
+    if(navigator.share)navigator.share({title:a.name,text:a.name,url:url}).catch(()=>{});
+    else location.href='https://wa.me/?text='+encodeURIComponent(a.name+' '+url);
+  };
+}).catch(()=>{list.textContent='Apps load nahi ho sakin. Dobara koshish karein.'});
+</script>
+</body>
+</html>

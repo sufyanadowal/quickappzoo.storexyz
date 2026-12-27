@@ -29,6 +29,21 @@
    "screenshots": [
     "screenshots/wheel-louncher-my5s6bpz-1.jpg"
    ]
+  },
+  {
+   "id": "apk-keeper-my5soiu8",
+   "name": "Apk keeper",
+   "version": "1.0",
+   "desc": "...head to your file manager's downloads folder, extract the file, and your APK is ready to install anytime.",
+   "date": "2026-12-27",
+   "apk": "apks/apk-keeper-my5soiu8.apk",
+   "size": 5583862,
+   "icon": "icons/apk-keeper-my5soiu8.png",
+   "featured": false,
+   "slideOrder": 1,
+   "screenshots": [
+    "screenshots/apk-keeper-my5soiu8-1.jpg"
+   ]
   }
  ],
  "settings": {

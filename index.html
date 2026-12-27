@@ -162,6 +162,7 @@ function renderGrid() {
       '<div class="name">' + esc(a.name) + '</div>' +
       '<div class="meta">' + metaLine(a) + '</div>' +
       '<a class="btn" href="' + esc(a.apk) + '" download data-dl="1">Download</a>' +
+      '<button class="btn" type="button" data-share="' + esc(a.id) + '" style="margin-top:8px;background:#fff;color:var(--blue-700);border:2px solid var(--blue-500);box-shadow:none">🔗 Share</button>' +
     '</div>'
   ).join('');
   $('#empty').hidden = list.length > 0;
@@ -255,6 +256,8 @@ function closeApp() {
   if (location.search) history.replaceState(null, '', location.pathname);
 }
 $('#list').addEventListener('click', e => {
+  const sh = e.target.closest('[data-share]');
+  if (sh) { const a = apps.find(x => String(x.id) === sh.dataset.share); if (a) shareApp(a); return; }
   if (e.target.closest('[data-dl]')) return; /* download button: direct download */
   const card = e.target.closest('[data-open]');
   if (card) openApp(card.dataset.open);

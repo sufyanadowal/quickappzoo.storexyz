@@ -49,7 +49,16 @@ header p{margin:5px 0 0;color:#cfe4ff;font-size:15px}
 .section-title{font-size:20px;font-weight:700;margin:22px 0 12px;color:var(--blue-900)}
 .slider{position:relative;overflow:hidden;border-radius:22px;box-shadow:var(--shadow)}
 .slides{display:flex;transition:transform .45s ease}
-.slide{min-width:100%;background:linear-gradient(120deg,var(--blue-900),var(--blue-700) 60%,#42a5f5);color:#fff;padding:24px 22px;display:flex;gap:18px;align-items:center}
+.slide{min-width:100%;color:#fff;padding:26px 22px;display:flex;gap:18px;align-items:center;position:relative;overflow:hidden}
+.slide::before{content:'';position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.14);right:-70px;top:-110px}
+.slide::after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.10);left:-50px;bottom:-80px}
+.slide>*{position:relative;z-index:1}
+.slide.c0{background:linear-gradient(120deg,#0d2f66,#1565c0 55%,#42a5f5)}
+.slide.c1{background:linear-gradient(120deg,#4a148c,#7b1fa2 55%,#ba68c8)}
+.slide.c2{background:linear-gradient(120deg,#004d40,#00897b 55%,#4db6ac)}
+.slide.c3{background:linear-gradient(120deg,#bf360c,#e64a19 55%,#ff8a65)}
+.slide.c4{background:linear-gradient(120deg,#880e4f,#c2185b 55%,#f06292)}
+.slide.c5{background:linear-gradient(120deg,#1a237e,#3949ab 55%,#7986cb)}
 .slide .s-icon{width:84px;height:84px;border-radius:22px;object-fit:cover;flex:none;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700}
 .slide h2{margin:0 0 4px;font-size:23px}
 .slide .s-meta{color:#bcd8ff;font-size:13px;margin-bottom:6px}
@@ -129,12 +138,15 @@ header p{margin:5px 0 0;color:#cfe4ff;font-size:15px}
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = b => b >= 1048576 ? (b/1048576).toFixed(1) + ' MB' : Math.round(b/1024) + ' KB';
-const iconHTML = (a, cls) => a.icon
-  ? '<img class="' + cls + '" src="' + esc(a.icon) + '" alt="" loading="lazy">'
-  : '<div class="' + cls + '">' + esc((a.name || '?').trim().charAt(0).toUpperCase()) + '</div>';
+const iconHTML = (a, cls) => {
+  const src = a.icon || (Array.isArray(a.screenshots) && a.screenshots[0]);
+  return src
+    ? '<img class="' + cls + '" src="' + esc(src) + '" alt="" loading="lazy">'
+    : '<div class="' + cls + '">' + esc((a.name || '?').trim().charAt(0).toUpperCase()) + '</div>';
+};
 const metaLine = a => 'Version ' + esc(a.version || '1.0') + ' · ' + fmt(a.size || 0) + (a.date ? ' · ' + esc(a.date) : '');
 
-let apps = [];
+let apps = [], settings = {slider:true, sliderSeconds:4};
 
 /* ---------- Square grid ---------- */
 function renderGrid() {
@@ -154,11 +166,15 @@ function renderGrid() {
 /* ---------- Featured slider (real app data) ---------- */
 let slideIdx = 0, slideTimer = null, featured = [];
 function renderSlider() {
-  featured = apps.slice(0, 5);
+  if (settings.slider === false) { featured = []; $('#featuredBox').hidden = true; clearInterval(slideTimer); return; }
+  featured = apps.filter(a => a.featured)
+    .sort((x,y) => (x.slideOrder||99) - (y.slideOrder||99))
+    .slice(0, 8);
+  if (!featured.length) featured = apps.slice(0, 5);
   $('#featuredBox').hidden = featured.length === 0;
   if (!featured.length) return;
-  $('#slides').innerHTML = featured.map(a =>
-    '<div class="slide">' +
+  $('#slides').innerHTML = featured.map((a, i) =>
+    '<div class="slide c' + (i % 6) + '">' +
       iconHTML(a, 's-icon') +
       '<div><h2>' + esc(a.name) + '</h2>' +
       '<div class="s-meta">' + metaLine(a) + '</div>' +
@@ -171,7 +187,7 @@ function renderSlider() {
   ).join('');
   goSlide(0);
   clearInterval(slideTimer);
-  if (featured.length > 1) slideTimer = setInterval(() => goSlide(slideIdx + 1), 4000);
+  if (featured.length > 1) slideTimer = setInterval(() => goSlide(slideIdx + 1), Math.max(2, settings.sliderSeconds || 4) * 1000);
 }
 function goSlide(i) {
   if (!featured.length) return;
@@ -234,7 +250,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeApp(); 
 /* ---------- Load apps ---------- */
 fetch('apps.json', {cache:'no-store'})
   .then(r => r.json())
-  .then(j => { apps = (j.apps || []).slice().reverse(); renderSlider(); renderGrid(); })
+  .then(j => { apps = (j.apps || []).slice().reverse(); settings = j.settings || settings; renderSlider(); renderGrid(); })
   .catch(() => { renderGrid(); });
 $('#q').addEventListener('input', renderGrid);
 
